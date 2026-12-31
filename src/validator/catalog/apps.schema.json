@@ -144,6 +144,38 @@
             ],
             "description": "PLAN16 A14: булангийн хэлбэр — шулуун, хэвийн (анхдагч), дугуй"
           },
+          "font": {
+            "enum": [
+              "system",
+              "serif",
+              "legible"
+            ],
+            "description": "PLAN16 A14: фонт — төхөөрөмжийн (анхдагч), сериф, өргөн тод. Гаднаас фонт татахгүй"
+          },
+          "textSize": {
+            "enum": [
+              "small",
+              "normal",
+              "large"
+            ],
+            "description": "PLAN16 A14: үсгийн хэмжээ — жижиг, хэвийн (анхдагч), том"
+          },
+          "spacing": {
+            "enum": [
+              "tight",
+              "normal",
+              "wide"
+            ],
+            "description": "PLAN16 A14: элемент хоорондын зай — нягт, хэвийн (анхдагч), уужим. density (мөрийн өндөр)-тэй хамт хэрэглэж болно"
+          },
+          "shadows": {
+            "enum": [
+              "flat",
+              "normal",
+              "deep"
+            ],
+            "description": "PLAN16 A14: сүүдэр — байхгүй, хэвийн (анхдагч), гүн"
+          },
           "labelStyle": {
             "enum": [
               "above",
