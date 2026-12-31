@@ -1193,6 +1193,8 @@ hints:
 
 ## Өөрчлөлт
 
+- **PLAN16 A14 (2026-12-31, ерөнхий чадвар, backward compatible):** branding.yaml/apps.yaml `theme`, `colorMode`, `corners` (дээрх «Theme …»).
+
 - **P-WP-32 (2026-10-28, T7-UI U2 №24 G-TXTLIST, №49 F-AGG «Өр», №58 R-ROWSDEF, №59 G-ORPHANGEN, №60 R-AREAP, №63 D-BACKFILL — ерөнхий чадвар,
   backward compatible):** `type: rows`-ийн `from.where` (X0: doc.*, param.*, balance()) ба `default: all | <X0>` (`/rows` → `defaults`, `doc`),
   `from: {lines, split}` + `multiline: true`, orphan генератор/үзүүлэлт (plan анхааруулга, purge хүртэл үлдэнэ — purge устгана), тайлангийн `filter`-т `exists()`/`inside()`,
@@ -1879,6 +1881,19 @@ apps:
 * **Runtime:** `/api/branding?app=` — `header` (туг, links-гүй; апп > branding түлхүүр бүрээр); `/api/apps` — апп бүрт `headerLinks` (аппын `header.links`
   байвал) ба дээд түвшинд `headerLinks` (branding.yaml) — `[{label, icon?, iconOnly?, kind, to, app?}]`, үүргээр шүүсэн.
 * Хадгалалт: ST1950.ST195004 / ST1951.ST195102 (spec `header`; links → `{label?, icon?, iconOnly?, roles: [criterion], target: {kind, target}}`), миграцгүй.
+
+#### Theme — бэлэн өнгө, харанхуй горим, булан (PLAN16 A14)
+
+```yaml
+# branding.yaml (эсвэл apps.yaml аппын мөрөнд — давуу)
+theme: teal        # default (цэнхэр) | green | teal | violet | rose | slate
+colorMode: auto    # light (анхдагч) | dark | auto — төхөөрөмжийн тохиргоогоор
+corners: round     # sharp | normal (анхдагч) | round
+```
+
+* Давуу эрэмбэ: багц < апп < админы «Брэнд ба хэл» < хэрэглэгчийн өөрийн горим («Миний бүртгэл» → Харагдац, зөвхөн тэр төхөөрөмжид).
+* `colors.*` өгсөн бол тухайн хэсэгт theme-ээс давуу. Хэвлэл үргэлж цайвар. Тохируулаагүй бол харагдац өөрчлөгдөхгүй.
+* Өнгөний эх: `web/src/theme/tokens.json` → `node scripts/gen-theme.mjs`; CSS-д шууд өнгө бичихгүй (`--check`, pre-push).
 
 #### Шошго, аппын дүрс, хуудасны grid формат, гарчгийн мөр (P-WP-49, Тоду T7-UI U4 UI-POLISH)
 

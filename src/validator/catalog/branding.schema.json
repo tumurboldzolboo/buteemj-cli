@@ -70,6 +70,33 @@
       ],
       "description": "P-WP-46 (FILTER-BOOL): Тийм/Үгүй шүүлтийн удирдлага — select: «— Бүгд —/Тийм/Үгүй» (анхдагч), checkbox: тэмдэглээгүй = шүүлтгүй, тэмдэглэсэн = Тийм (анхдагч утга «Үгүй» эсвэл өөрийн options-тэй шүүлт select хэвээр)"
     },
+    "theme": {
+      "enum": [
+        "default",
+        "green",
+        "teal",
+        "violet",
+        "rose",
+        "slate"
+      ],
+      "description": "PLAN16 A14: бэлэн өнгөний багц (анхдагч default — цэнхэр). colors.* өгсөн бол тэр нь давуу"
+    },
+    "colorMode": {
+      "enum": [
+        "light",
+        "dark",
+        "auto"
+      ],
+      "description": "PLAN16 A14: цайвар (анхдагч), харанхуй, эсвэл төхөөрөмжийн тохиргоогоор. Хэрэглэгч өөрийн төхөөрөмжид өөрчилж болно"
+    },
+    "corners": {
+      "enum": [
+        "sharp",
+        "normal",
+        "round"
+      ],
+      "description": "PLAN16 A14: булангийн хэлбэр — шулуун, хэвийн (анхдагч), дугуй"
+    },
     "labelStyle": {
       "enum": [
         "above",
