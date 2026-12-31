@@ -20,7 +20,7 @@ x-sysctls: &sysctls
 
 services:
   postgres:
-    image: postgres:16
+    image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     environment: *db-env
     volumes:
@@ -32,7 +32,7 @@ services:
       retries: 20
 
   pgbouncer:
-    image: edoburu/pgbouncer:1.18.0
+    image: edoburu/pgbouncer:1.18.0@sha256:e454cb534f79a6692f5c989a0f0710648c09b207bc7e9766c084416c496bc7b9
     restart: unless-stopped
     environment:
       DB_HOST: postgres
@@ -43,6 +43,11 @@ services:
       POOL_MODE: transaction
       AUTH_TYPE: plain   # docker-compose.yml-ийн тайлбарыг үз (edoburu нь SCRAM verifier бичдэггүй)
       LISTEN_PORT: 6432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -h 127.0.0.1 -p 6432"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     depends_on:
       postgres:
         condition: service_healthy
@@ -77,6 +82,12 @@ services:
     volumes:
       - fcgiwrap_socket:/var/run/fcgiwrap
       - uploads:/var/uploads
+    healthcheck: # CGI өөрөө ажиллаж DB-д хүрч байгаа эсэх
+      test: ["CMD-SHELL", "REQUEST_METHOD=GET PATH_INFO=/api/health /cgi-bin/buteemj.cgi | head -n 1 | grep -q 'Status: 200'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
     depends_on:
       pgbouncer:
         condition: service_started
