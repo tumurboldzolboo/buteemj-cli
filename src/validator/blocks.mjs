@@ -571,7 +571,9 @@ export function reportErrors(S, reports, ledgers = []) {
     if (!tbl || S.opaque(tbl)) continue;
     const joins = new Set(asList(y.join).map((j) => (typeof j === 'string' ? str(j) : isObj(j) ? str(j.as ?? j.table) : '')).filter(Boolean));
     const name = str(y.name);
+    const rowId = (p) => p === 'id' || (p.endsWith('.id') && pathOk(S, tbl, p.slice(0, -3))); // PLAN16 A1: мөрийн түлхүүр (SolutionDeploy.cpp pathFrom)
     const chk = (p) => {
+      if (rowId(p.trim())) return;
       const d = p.indexOf('.');
       if (d > 0 && joins.has(p.slice(0, d).trim())) return;
       if (!pathOk(S, tbl, p)) out.push({ code: 'report_skip', message: `Тайлан «${name}»: багана «${p}» олдсонгүй` });
@@ -583,7 +585,7 @@ export function reportErrors(S, reports, ledgers = []) {
     if (y.balance !== undefined || joins.size) continue;
     const bad = (part, why) => out.push({ code: 'report_skip', message: `Тайлан «${name}»: шүүлт «${part}» ${why}` });
     const params = new Set(asList(y.params).map((p) => str(p?.name)));
-    const lhsOk = (l) => { l = l.trim(); const dm = /^date\(\s*(.+?)\s*\)$/.exec(l); return pathOk(S, tbl, dm ? dm[1].trim() : l); };
+    const lhsOk = (l) => { l = l.trim(); const dm = /^date\(\s*(.+?)\s*\)$/.exec(l); const lp = dm ? dm[1].trim() : l; return rowId(lp) || pathOk(S, tbl, lp); };
     const cond = (part0) => {
       const part = stripOuterParens(part0);
       const ors = splitTopKw(part, ' or ');
@@ -593,6 +595,8 @@ export function reportErrors(S, reports, ledgers = []) {
       let m;
       // T3b WP-K: under(<багана|FK зам>, param.<Нэр>|'<id>') → {op: under}; модны эсэхийг сервер ажиллах үед (treeOfColumn) шалгана
       if ((m = /^under\(\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)$/.exec(part))) { if (pathOk(S, tbl, m[1].trim())) return true; bad(part, 'орчуулагдсангүй'); return false; }
+      // PLAN16 A1: contains(<багана|FK зам>, param.<Нэр>|'<текст>') → {op: like}
+      if ((m = /^contains\(\s*([^,()]+?)\s*,\s*(param\.[^()'"]+?|'[^']*'|"[^"]*")\s*\)$/.exec(part))) { if (lhsOk(m[1])) return true; bad(part, 'орчуулагдсангүй'); return false; }
       if (/^member\(/.test(part)) return true; // серверт (гишүүнчлэлийн хүснэгт)
       if (/^(exists|inside)\s*\(/.test(part)) return true; // P-WP-32 (R-AREAP): мөрийн шүүлтийн X0 — нэрсийг сервер (translateExpr) шалгана
       { // P-WP-25 (R-PCOND): параметр нэг талд, нөгөө тал литерал — report/ReportDsl.cpp parseParamCond-тэй ижил
@@ -1161,6 +1165,15 @@ export function uiErrors(S, screens, reports, foreign = [], generators = []) {
       if (s.toggles !== undefined) {
         if (!isObj(s.toggles)) warn('toggles — {title, collapsed} объект');
         else if (!anyToggle) warn('toggles — toggle-тэй блок алга');
+      }
+      // PLAN16 A1: grid `filter: {<Багана>: <утга>}`, `form` блок (SolutionDeploy.cpp translatePageScreen-тэй ижил мессеж)
+      for (const b of asList(s.blocks)) {
+        if (!isObj(b) || (b.type !== 'form' && !(b.type === 'grid' && b.filter !== undefined))) continue;
+        const bt = S.table(str(b.table));
+        if (!bt) { if (b.type === 'form') warn(`form: хүснэгт «${str(b.table)}» алга`); continue; }
+        if (S.opaque(bt)) continue;
+        if (b.type === 'form') { for (const c of asList(b.columns)) if (!pathOk(S, bt, str(c)) || str(c).includes('.')) warn(`form: багана «${str(c)}» алга`); }
+        else if (isObj(b.filter)) for (const c of Object.keys(b.filter)) if (!pathOk(S, bt, c) || c.includes('.')) warn(`grid: шүүлтийн багана «${c}» алга`);
       }
       // P-WP-12: `links` блок — items[{label, screen|page|report|table|url, params, roles}] (SolutionDeploy.cpp translatePageScreen-тэй ижил мессеж)
       for (const b of asList(s.blocks)) {

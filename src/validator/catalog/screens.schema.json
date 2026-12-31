@@ -2996,6 +2996,18 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "filter": {
+              "type": "object",
+              "description": "Тогтмол шүүлт {<Багана>: <утга>} — төлөв нэрээр (PLAN16 A1)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
             }
           }
         },
@@ -3269,6 +3281,108 @@
             }
           },
           "description": "Холбоос/товчны мөр (P-WP-12): дэлгэц, хуудас, тайлан, хүснэгт, URL руу — хэрэглэгчийн эрхээр шүүгдэнэ"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "text"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "text": {
+              "type": "string",
+              "description": "Бичвэр",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen"
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            }
+          },
+          "description": "Чөлөөт бичвэр (PLAN16 A1)"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "table",
+            "columns"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "form"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "table": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1719",
+              "x-ref": "table"
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Оруулах баганууд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen",
+              "items": {
+                "type": "string",
+                "x-ref": "column"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            }
+          },
+          "description": "Хуудсан дээрх шинэ бичлэгийн маягт — Үүсгэх эрхтэй хэрэглэгчид (PLAN16 A1)"
         }
       ]
     },

@@ -1048,6 +1048,37 @@
           "description": "Суваг: bell (=inapp) | inapp | email (SMTP — T3 WP-G) | inapp+email | endpoint:<Нэр>[:/зам]",
           "x-source": "cgi/src/solution/SolutionDeploy.cpp:6098",
           "pattern": "^(bell|inapp|email|inapp\\+email|endpoint:[A-Za-z_][A-Za-z0-9_]{0,99}(:/\\S*)?)$"
+        },
+        "weekday": {
+          "type": "integer",
+          "description": "Гараг 1 (Даваа) … 7 (Ням) — every: week (анхдагч 1)",
+          "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "day": {
+          "type": "integer",
+          "description": "Сарын өдөр 1–28 — every: month (анхдагч 1)",
+          "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+          "minimum": 1,
+          "maximum": 28
+        },
+        "params": {
+          "type": "object",
+          "description": "Тайлангийн параметрийн утга {<Нэр>: <утга>}",
+          "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Идэвхтэй эсэх (анхдагч true)",
+          "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
         }
       }
     },
@@ -1087,6 +1118,34 @@
               "description": "Хүснэгт (state_*/due_soon)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:5369",
               "x-ref": "table"
+            },
+            "name": {
+              "type": "string",
+              "description": "Дүрмийн нэр (анхдагч <багц>:<үйл явдал>:<дугаар>)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "channel": {
+              "type": "string",
+              "description": "Суваг: bell (=inapp) | inapp | email (SMTP — T3 WP-G) | inapp+email | endpoint:<Нэр>[:/зам]",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:6098",
+              "pattern": "^(bell|inapp|email|inapp\\+email|endpoint:[A-Za-z_][A-Za-z0-9_]{0,99}(:/\\S*)?)$"
+            },
+            "body": {
+              "type": "string",
+              "description": "Дэлгэрэнгүй текст ({{record.<Талбар>}})",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-expr": "template"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Идэвхтэй эсэх (анхдагч true)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "process": {
+              "type": "string",
+              "description": "Зөвхөн энэ процесст",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-ref": "process"
             }
           }
         },
@@ -1121,6 +1180,34 @@
               "description": "Хүснэгт (state_*/due_soon)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:5369",
               "x-ref": "table"
+            },
+            "name": {
+              "type": "string",
+              "description": "Дүрмийн нэр (анхдагч <багц>:<үйл явдал>:<дугаар>)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "channel": {
+              "type": "string",
+              "description": "Суваг: bell (=inapp) | inapp | email (SMTP — T3 WP-G) | inapp+email | endpoint:<Нэр>[:/зам]",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:6098",
+              "pattern": "^(bell|inapp|email|inapp\\+email|endpoint:[A-Za-z_][A-Za-z0-9_]{0,99}(:/\\S*)?)$"
+            },
+            "body": {
+              "type": "string",
+              "description": "Дэлгэрэнгүй текст ({{record.<Талбар>}})",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-expr": "template"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Идэвхтэй эсэх (анхдагч true)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "state": {
+              "type": "string",
+              "description": "Зөвхөн энэ төлөвт ороход (table заавал)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-ref": "state"
             }
           }
         },
@@ -1155,6 +1242,28 @@
               "description": "Хүснэгт (state_*/due_soon)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:5369",
               "x-ref": "table"
+            },
+            "name": {
+              "type": "string",
+              "description": "Дүрмийн нэр (анхдагч <багц>:<үйл явдал>:<дугаар>)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "channel": {
+              "type": "string",
+              "description": "Суваг: bell (=inapp) | inapp | email (SMTP — T3 WP-G) | inapp+email | endpoint:<Нэр>[:/зам]",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:6098",
+              "pattern": "^(bell|inapp|email|inapp\\+email|endpoint:[A-Za-z_][A-Za-z0-9_]{0,99}(:/\\S*)?)$"
+            },
+            "body": {
+              "type": "string",
+              "description": "Дэлгэрэнгүй текст ({{record.<Талбар>}})",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-expr": "template"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Идэвхтэй эсэх (анхдагч true)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
             }
           }
         },
@@ -1194,6 +1303,34 @@
               "type": "string",
               "description": "ISO 8601 хугацаа (P2D, PT4H) эсвэл «<N>d»",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:5349"
+            },
+            "name": {
+              "type": "string",
+              "description": "Дүрмийн нэр (анхдагч <багц>:<үйл явдал>:<дугаар>)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "channel": {
+              "type": "string",
+              "description": "Суваг: bell (=inapp) | inapp | email (SMTP — T3 WP-G) | inapp+email | endpoint:<Нэр>[:/зам]",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:6098",
+              "pattern": "^(bell|inapp|email|inapp\\+email|endpoint:[A-Za-z_][A-Za-z0-9_]{0,99}(:/\\S*)?)$"
+            },
+            "body": {
+              "type": "string",
+              "description": "Дэлгэрэнгүй текст ({{record.<Талбар>}})",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-expr": "template"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Идэвхтэй эсэх (анхдагч true)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "process": {
+              "type": "string",
+              "description": "Зөвхөн энэ процесст",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-ref": "process"
             }
           }
         },
@@ -1247,6 +1384,28 @@
               "description": "Бичлэгийн нөхцөл",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:5300",
               "x-expr": "x0"
+            },
+            "name": {
+              "type": "string",
+              "description": "Дүрмийн нэр (анхдагч <багц>:<үйл явдал>:<дугаар>)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
+            },
+            "channel": {
+              "type": "string",
+              "description": "Суваг: bell (=inapp) | inapp | email (SMTP — T3 WP-G) | inapp+email | endpoint:<Нэр>[:/зам]",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:6098",
+              "pattern": "^(bell|inapp|email|inapp\\+email|endpoint:[A-Za-z_][A-Za-z0-9_]{0,99}(:/\\S*)?)$"
+            },
+            "body": {
+              "type": "string",
+              "description": "Дэлгэрэнгүй текст ({{record.<Талбар>}})",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports",
+              "x-expr": "template"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Идэвхтэй эсэх (анхдагч true)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:Applier::reports"
             }
           }
         }
