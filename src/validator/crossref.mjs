@@ -117,7 +117,7 @@ const MENU_TARGETS = ['screen', 'table', 'page', 'report', 'url', 'platform']; /
 // P-WP-33 (MENU-HOME): «/» — нүүр (AppMenu.cpp urlOk-тэй ижил)
 const urlOk = (u) => (/^https?:\/\//.test(u) ? u.length > 8 && !/[ \t\n"<>]/.test(u) : u === '/' || (u.length > 1 && u[0] === '/' && u[1] !== '/' && !u.includes('\\') && !u.includes(':')));
 // P-WP-33 (MENU-ADMPG): платформын хуудас — cgi/src/meta/AppMenu.cpp platformTarget-тэй ижил
-const PLATFORM_USER = ['account', 'analytics', 'delegations', 'generators', 'ledger-entries', 'metrics', 'reports', 'tasks', 'timetable', 'track'];
+const PLATFORM_USER = ['account', 'analytics', 'delegations', 'generators', 'imports', 'ledger-entries', 'metrics', 'reports', 'tasks', 'timetable', 'track'];
 const PLATFORM_ORG_TABS = ['users', 'delegations', 'settings', 'modules', 'connectors', 'api', 'data'];
 const PLATFORM_ADMIN = ['roles', 'permissions', 'impact', 'system-map', 'integrations', 'documents', 'pages', 'screens', 'appearance', 'sso', 'mail', 'organisations', 'packages', 'designer', 'modules', 'states', 'decisions', 'calculations', 'audit'];
 const PLATFORM_PERM_TABS = ['matrix', 'objects', 'fields', 'rows', 'effective']; // P-WP-34: admin/permissions/<таб>
@@ -310,6 +310,27 @@ export function crossCheck(ctx) {
       if (!t) continue; // requires/цөмийн хүснэгтийн хүрээ сервер дээр л мэдэгдэнэ
       if (dir === 'reference' && t.orgScoped) add('ref', 'warning', 'reference_org', d.file, d.line, `reference: «${d.table}» байгууллагын хүрээтэй — системийн лавлах нь глобал (\`Note: 'orgScoped: false'\`) хүснэгтэд; байгууллага бүрийн анхны өгөгдлийг defaults/-д`);
       if (dir === 'defaults' && !t.orgScoped) add('ref', 'warning', 'defaults_global', d.file, d.line, `defaults: «${d.table}» глобал (\`orgScoped: false\`) хүснэгт — байгууллагад хуулах зүйлгүй; системийн лавлахыг reference/-д`);
+    }
+  }
+
+  // ---- PLAN16 A6: үл нийцэх эрх (manifest permissions.conflicts) — SolutionDeploy.cpp §6b-тэй ижил
+  const DUTY_OPS = new Set(['харах', 'үүсгэх', 'өөрчлөх', 'устгах', 'read', 'create', 'update', 'delete']);
+  const dutyFile = Object.keys(files).find((f) => /(^|\/)manifest\.ya?ml$/i.test(f)) ?? 'manifest.yaml';
+  const dutySeen = new Set();
+  for (const d of asList(ctx.manifest?.permissions?.conflicts)) {
+    if (!d || typeof d !== 'object') continue;
+    const name = str(d.name), bad = (code, m) => add('ref', 'error', code, dutyFile, 0, `permissions.conflicts «${name}»: ${m}`);
+    if (!name || dutySeen.has(name)) bad('duty_name', name ? 'нэр давхардсан' : '`name` заавал');
+    dutySeen.add(name);
+    if (!Array.isArray(d.between) || d.between.length !== 2) { bad('duty_between', '`between` нь яг хоёр тал'); continue; }
+    for (const a of d.between.flat()) {
+      const m = /^(.+): (.+)$/.exec(str(a));
+      if (!m) { bad('duty_atom', `«${str(a)}» — «Хүснэгт: харах|үүсгэх|өөрчлөх|устгах|<Шилжилт>» хэлбэртэй бичнэ`); continue; }
+      const tbl = m[1].trim(), op = m[2].trim();
+      if (!hasTable(tbl) && !ctx.foreignTables?.has(tbl)) { if (strict) bad('duty_table', `хүснэгт «${tbl}» ERD-д алга`); continue; }
+      if (DUTY_OPS.has(op)) continue;
+      const own = machines.filter((x) => x.table === tbl);
+      if ((own.length || tables.has(tbl)) && !own.some((x) => x.transitions.some((t) => str(t.caption) === op))) bad('duty_transition', `«${tbl}»-ийн шилжилт «${op}» states.mmd-д алга`);
     }
   }
 
@@ -565,6 +586,54 @@ export function crossCheck(ctx) {
     seenMet.add(name);
     if (!str(m.value)) { add('ref', 'error', 'metric_value', metFile, 0, `metrics.yaml «${name}»: \`value\` (илэрхийлэл) заавал`); continue; }
     okMetrics.push(m);
+  }
+  // PLAN16 A20: templates.yaml — слотын лавлагаа, биетийн `$слот`
+  const tplFile = fileOf('templates', 'templates.yaml'), seenTpl = new Set();
+  for (const t of asList(yaml[tplFile]?.templates)) {
+    if (!t || typeof t !== 'object') continue;
+    const id = `${str(t.id)}@${t.version}`, bad = (m) => add('ref', 'error', 'template_slot', tplFile, 0, `templates.yaml «${id}»: ${m}`);
+    if (seenTpl.has(id)) bad('ижил id, хувилбар давхардсан');
+    seenTpl.add(id);
+    const slots = new Map();
+    for (const s of asList(t.slots)) {
+      if (!s || typeof s !== 'object') continue;
+      if (slots.has(str(s.slot))) bad(`слот «${str(s.slot)}» давхардсан`);
+      for (const k of ['parent', 'of']) if (s[k] && !slots.has(str(s[k]))) bad(`слот «${str(s.slot)}»: ${k} «${str(s[k])}» — өмнө нь зарласан слот байх ёстой`);
+      for (const w of asList(s.without)) if (!slots.has(str(w))) bad(`слот «${str(s.slot)}»: without «${str(w)}» — өмнө нь зарласан слот байх ёстой`);
+      if (['column', 'columns'].includes(str(s.kind)) && !s.of) bad(`слот «${str(s.slot)}»: \`of\` (хүснэгтийн слот) заавал`);
+      slots.set(str(s.slot), s);
+    }
+    if (!asList(t.screens).length && !asList(t.blocks).length) bad('`screens` эсвэл `blocks` заавал');
+    const walk = (n) => {
+      if (typeof n === 'string') { for (const m of n.matchAll(/^\$([A-Za-z]\w*)$|\$\{(\w+)(?:\.slug)?\}/g)) { const k = m[1] ?? m[2]; if (k !== 'item' && !slots.has(k)) bad(`«$${k}» — ийм слот алга`); } return; }
+      if (Array.isArray(n)) { n.forEach(walk); return; }
+      if (n && typeof n === 'object') for (const [k, v] of Object.entries(n)) { if (['$if', '$unless', '$each', '$map'].includes(k)) { if (!slots.has(str(v))) bad(`${k}: «${str(v)}» — ийм слот алга`); } else walk(v); }
+    };
+    walk(t.screens); walk(t.blocks); walk(t.menu);
+  }
+  // PLAN16 A8: imports.yaml — алхмын хүснэгт, багана, таних/тулгах багана (DeployCalc.inc imports()-тай ижил)
+  const impFile = fileOf('imports', 'imports.yaml'), seenImp = new Set();
+  for (const g of asList(yaml[impFile]?.imports)) {
+    if (!g || typeof g !== 'object') continue;
+    const name = str(g.name), bad = (code, m) => add('ref', 'error', code, impFile, 0, `imports.yaml «${name}»: ${m}`);
+    if (!name || seenImp.has(name)) bad('import_name', name ? 'нэр давхардсан' : '`name` заавал');
+    seenImp.add(name);
+    const seenStep = new Set();
+    for (const s of asList(g.steps)) {
+      if (!s || typeof s !== 'object') continue;
+      const sn = str(s.name), cols = s.columns && typeof s.columns === 'object' ? s.columns : {};
+      if (!sn || seenStep.has(sn)) bad('import_step', 'алхмын `name` заавал, давхардахгүй');
+      seenStep.add(sn);
+      const t = tables.get(str(s.table)) ?? ctx.foreignTables?.get(str(s.table));
+      if (!t) { if (strict) bad('import_table', `алхам «${sn}»: хүснэгт «${str(s.table)}» ERD-д алга`); continue; }
+      for (const [c, v] of Object.entries(cols)) {
+        if (Array.isArray(t.columns) && !t.columns.some((x) => x.name === c)) bad('import_column', `алхам «${sn}»: «${str(s.table)}»-д «${c}» багана алга`);
+        if (machines.some((m) => m.table === str(s.table) && m.column === c)) bad('import_column', `алхам «${sn}»: «${c}» төлөв — бичлэг анхны төлвөөр үүснэ`);
+        if (v && typeof v === 'object' && (v.from !== undefined) === (v.value !== undefined)) bad('import_column', `алхам «${sn}» «${c}»: \`from\` эсвэл \`value\` — яг нэг нь`);
+      }
+      for (const k of ['match', 'sum']) for (const c of asList(s[k])) if (!(str(c) in cols)) bad('import_column', `алхам «${sn}» ${k}: «${str(c)}» нь columns-д байх ёстой`);
+      if (s.onMatch && s.onMatch !== 'error' && !asList(s.match).length) bad('import_step', `алхам «${sn}»: onMatch-д \`match\` заавал`);
+    }
   }
   if (!strict) return;
   const all = new Map([...(ctx.foreignTables ?? new Map()), ...tables]);

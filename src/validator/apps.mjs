@@ -8,7 +8,7 @@ const LOGO_MAX = 256 * 1024;
 export const MISSING_HINT = ' (одоогоор суулгалтад алга — дараа суух багцынх бол тэр үед шийдэгдэнэ)';
 
 // P-WP-48 (HEADER-COMPACT): header.modules-ийн түлхүүрүүд — AppMenu.cpp headerModuleKeys, web/src/lib/headerConfig.ts-тэй ижил
-export const HEADER_MODULES = ['track', 'track-view', 'tasks', 'analytics', 'metrics', 'generators', 'ledger-entries', 'org-admin', 'org-users',
+export const HEADER_MODULES = ['track', 'track-view', 'tasks', 'analytics', 'metrics', 'generators', 'ledger-entries', 'imports', 'org-admin', 'org-users',
   'diagram', 'bpmn', 'timetable', 'reports', 'admin', 'offline'];
 
 // AppMenu.cpp urlOk-тэй ижил (P-WP-33): http(s)://… эсвэл '/'-ээр эхэлсэн дотоод зам; '//', '\\', ':' хориотой

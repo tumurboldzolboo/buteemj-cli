@@ -376,7 +376,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "x-hint": "track|track-view|tasks|analytics|metrics|generators|ledger-entries|org-admin|org-users|diagram|bpmn|timetable|reports|admin|offline"
+                "x-hint": "track|track-view|tasks|analytics|metrics|generators|ledger-entries|imports|org-admin|org-users|diagram|bpmn|timetable|reports|admin|offline"
               }
             }
           ]

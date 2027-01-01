@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "buteemj:catalog/templates",
+  "title": "templates.yaml",
+  "description": "Дэлгэцийн загварууд (PLAN16 A20): домэйнгүй слот + дэлгэцийн биет. Холбоход энгийн screens.yaml болж задарна",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "templates"
+  ],
+  "properties": {
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "title",
+          "slots"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "description": "Загварын id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Хувилбар; хуучин хувилбарыг үлдээвэл түүнээс үүссэн дэлгэцийг шинэчилж болно"
+          },
+          "title": {
+            "type": "string",
+            "description": "Нэр"
+          },
+          "description": {
+            "type": "string",
+            "description": "Юунд тохирох"
+          },
+          "prefer": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Автомат саналын зэрэглэл (A21); 0 — зөвхөн хүн сонгоно"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/slot"
+            },
+            "description": "Слотууд; дараалал утгатай — эхнийх нь гол хүснэгт"
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Дэлгэцийн биет: `$слот` — утга, `${слот.slug}` — id, `{$if: слот, …}`, `{$unless: слот, …}`, `{$each: слот, … $item}`, `{$map: слот, to: утга}`"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Хуудсанд нэмэх блокууд (screens-ийн оронд)"
+          },
+          "menu": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Цэсэнд нэмэх дэлгэцийн id"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "title",
+        "kind"
+      ],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "pattern": "^[A-Za-z]\\w{0,39}$",
+          "description": "Слотын нэр — дэлгэцийн биетэд `$нэр`"
+        },
+        "title": {
+          "type": "string",
+          "description": "Хүнд харагдах нэр"
+        },
+        "kind": {
+          "enum": [
+            "table",
+            "tables",
+            "column",
+            "columns",
+            "metrics",
+            "report",
+            "text"
+          ],
+          "description": "Юу холбох: хүснэгт, дэд хүснэгтүүд, багана, баганууд, үзүүлэлтүүд, тайлан, бичвэр"
+        },
+        "parent": {
+          "type": "string",
+          "description": "Эцэг хүснэгтийн слот (мөрийн хүснэгт)"
+        },
+        "of": {
+          "type": "string",
+          "description": "Баганын хүснэгтийн слот"
+        },
+        "is": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trait"
+          },
+          "description": "Эдгээр шинжийн аль нэгтэй багана"
+        },
+        "not": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trait"
+          },
+          "description": "Эдгээр шинжгүй"
+        },
+        "where": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trait"
+          },
+          "description": "Бүгдийг хангасан"
+        },
+        "without": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Эдгээр слотод сонгогдсоноос бусад"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trait"
+          },
+          "description": "Давуу эрэмбэ; эхний эрэмбэд хоёр тэнцвэл эргэлзээтэй (асуулт)"
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Дээд тоо"
+        },
+        "minColumns": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Хүснэгтийн баганын доод тоо"
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "Заавал биш"
+        },
+        "default": {
+          "type": "string",
+          "description": "Бичвэрийн анхдагч утга"
+        }
+      }
+    },
+    "trait": {
+      "enum": [
+        "state",
+        "ref",
+        "selfRef",
+        "treeRef",
+        "code",
+        "name",
+        "text",
+        "choice",
+        "long",
+        "money",
+        "number",
+        "flag",
+        "date",
+        "datetime",
+        "file",
+        "place",
+        "parent",
+        "computed",
+        "required"
+      ],
+      "description": "Баганын шинж: төлөв, холбоос, мод, дугаар (давтагдашгүй), нэр (заавал текст), сонголт, урт текст, мөнгө/бутархай, бүхэл тоо, тийм/үгүй, огноо, файл, байршил, эцэг рүү холбоос, тооцоолсон, заавал"
+    }
+  }
+}

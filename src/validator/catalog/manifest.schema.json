@@ -56,6 +56,60 @@
           ],
           "description": "Дэлгэцийн контекстын горим (P-WP-18): open (анхдагч) — API шууд (X-Bj-Screen-гүй) хүсэлтэд хүснэгтийн эрх л; strict — хатуу горим: идэвхтэй дэлгэцтэй хүснэгтийн бичилт/шилжилтийг (API-д ч) тэр хүснэгтийн аль нэг дэлгэц (шилжилтэд — товч/kanban-аар санал болгосон) эсвэл `api:<хүснэгт>` объект зөвшөөрөх ёстой. Хүснэгтийг эзэмшдэг/тааруулсан эсвэл түүнд дэлгэцтэй аль нэг багц strict бол хүснэгт strict",
           "x-source": "cgi/src/screen/Screen.cpp strictScreenContext"
+        },
+        "conflicts": {
+          "type": "array",
+          "description": "Үл нийцэх эрх (PLAN16 A6): нэг хэрэглэгчид зэрэг байж болохгүй хоёр чадвар. Эрх аль үүргээс, ямар замаар ирснээс үл хамаарна. Нэг бичлэгийн түвшин (үүсгэсэн хүн өөрөө батлахгүй) — states.mmd guard `[createdBy != user.code]`",
+          "x-source": "schema/postgresql/99zy-duty-conflicts.sql",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "between"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Дүрмийн нэр (багц дотор давхардахгүй)"
+              },
+              "between": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Яг хоёр тал. Тал бүр «Хүснэгт: үйлдэл» — үйлдэл нь харах | үүсгэх | өөрчлөх | устгах | <Шилжилтийн товч>; жагсаалт бол аль нэг нь",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^.+: .+$"
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^.+: .+$"
+                      }
+                    }
+                  ]
+                }
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "block",
+                  "warn"
+                ],
+                "description": "block (анхдагч) — үндэслэлтэй зөвшөөрөлгүй бол эрхийг олгохгүй; warn — олгоно, тайланд гарна. Deploy аль ч түвшинд зөвхөн бүртгэнэ"
+              },
+              "reason": {
+                "type": "string",
+                "description": "Эрсдэл — эрх олгож буй хүнд харагдана"
+              }
+            }
+          }
         }
       }
     },
@@ -312,6 +366,14 @@
         },
         "branding": {
           "description": "Харагдац (P-WP-7)",
+          "x-scalar-or-list": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "imports": {
+          "description": "Олон хүснэгтийн импорт (PLAN16 A8)",
           "x-scalar-or-list": true,
           "type": "array",
           "items": {

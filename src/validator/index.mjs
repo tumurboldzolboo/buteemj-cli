@@ -185,10 +185,10 @@ export function validatePackage(files, opts = {}) {
     const scrOf = (id) => scr.find((x) => x && (x.id === id || (x.type === 'page' && x.slug === id)))
       ?? scr.find((x) => x && x.extends !== undefined && String(resolveExtends(x.extends, scr)?.screen?.id ?? '') === id); // WP-T: өргөтгөсөн дэлгэц, түүний товч
     const ownRoles = new Set(r.roles.map((x) => trim(x.role)).filter((x) => x && !x.startsWith('@')));
-    const objectError = (obj, role) => {
+    const objectError = (obj, role, row) => {
       const m = /^([^:]+):\s*(.+)$/.exec(obj);
-      const kind = { 'дэлгэц': 'screen', screen: 'screen', 'товч': 'action', action: 'action', 'тайлан': 'report', report: 'report', 'хуудас': 'page', page: 'page', api: 'api', 'хэрэглэгч': 'users', users: 'users', 'платформ': 'platform', platform: 'platform' }[trim(m?.[1] ?? '').toLowerCase()];
-      if (!kind) return 'угтвар танигдсангүй (дэлгэц:, товч:, тайлан:, хуудас:, api:, хэрэглэгч:, платформ:)';
+      const kind = { 'дэлгэц': 'screen', screen: 'screen', 'товч': 'action', action: 'action', 'тайлан': 'report', report: 'report', 'хуудас': 'page', page: 'page', 'бүртгэл': 'ledger', ledger: 'ledger', api: 'api', 'хэрэглэгч': 'users', users: 'users', 'платформ': 'platform', platform: 'platform' }[trim(m?.[1] ?? '').toLowerCase()];
+      if (!kind) return 'угтвар танигдсангүй (дэлгэц:, товч:, тайлан:, хуудас:, бүртгэл:, api:, хэрэглэгч:, платформ:)';
       const key = trim(m[2]);
       if (kind === 'platform') { // P-WP-34: багцын хүрээний эрх удирдлага — SolutionDeploy.cpp role_object (auth/PermScope.h canonicalKey)
         // PLAN15 F5b: `платформ:ноорог` (`platform:drafts`) — remote MCP-ээр ноорог унших/бичих (PermScope.h kDraft)
@@ -203,6 +203,11 @@ export function validatePackage(files, opts = {}) {
       if (kind === 'screen' && (!scrOf(key) || scrOf(key).type === 'page')) return `дэлгэц «${key}» screens.yaml-д алга`;
       if (kind === 'page' && scrOf(key)?.type !== 'page') return `хуудас «${key}» screens.yaml-д алга`;
       if (kind === 'report' && !reps.some((x) => trim(x?.name ?? '') === key)) return `тайлан «${key}» reports.yaml-д алга`;
+      if (kind === 'ledger') { // PLAN16 G1: эх хүснэгтийн эрхгүй ч нэгтгэл харах
+        const led = [yaml['ledgers.yaml'], ...foreignLedgers].flatMap((y) => asList(y?.ledgers)).some((l) => trim(l?.name ?? '') === key);
+        if (!led && strict) return `бүртгэл «${key}» ledgers.yaml-д (эсвэл суусан багцад) алга`;
+        if (['create', 'update', 'remove'].some((k) => row[k])) return 'бүртгэлд зөвхөн Харах эрх олгоно';
+      }
       if (kind === 'api' && !asList(yaml['api.yaml']?.apis).some((x) => trim(x?.name ?? '') === key) && strict && !hasTable(key)) return `API «${key}» api.yaml-д (эсвэл ийм хүснэгт) алга`; // T3 WP-E
       if (kind === 'action') {
         const sl = key.indexOf('/'), s = sl < 0 ? null : scrOf(key.slice(0, sl)), n = key.slice(sl + 1);
@@ -212,7 +217,7 @@ export function validatePackage(files, opts = {}) {
     };
     for (const row of r.roles) {
       names.add(row.role);
-      if (row.object) { const e = objectError(row.object, row.role); if (e) add('ref', 'error', 'role_object', rolesFile, row.line, `үүрэг «${row.role}» × «${row.object}» — ${e}`); continue; }
+      if (row.object) { const e = objectError(row.object, row.role, row); if (e) add('ref', 'error', 'role_object', rolesFile, row.line, `үүрэг «${row.role}» × «${row.object}» — ${e}`); continue; }
       if (strict && row.table !== '*' && !hasTable(row.table)) add('ref', 'error', 'ref_table', rolesFile, row.line, `үүрэг «${row.role}»: хүснэгт «${row.table}» алга`);
       if (strict && hasTable(row.table)) for (const c of [...row.hidden, ...row.readOnly]) if (!colsOf(row.table).has(c)) add('ref', 'error', 'ref_column', rolesFile, row.line, `үүрэг «${row.role}»: «${row.table}.${c}» багана алга`);
     }

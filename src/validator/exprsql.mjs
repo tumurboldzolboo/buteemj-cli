@@ -330,6 +330,16 @@ function compiler(S, root) {
     if (!node(n.kids[1].kids[1], env)) return null;
     return node(n.kids[2], env);
   };
+  // PLAN16 B3: workdays(<эхлэх>, <дуусах>[, <Хүснэгт>.<Огноо>])
+  const workdaysCall = (n, env) => {
+    if ((n.kids.length !== 2 && n.kids.length !== 3) || n.kids.some((k) => k.k === 'named') || (n.kids.length === 3 && n.kids[2].k !== 'id')) return bad('workdays(<эхлэх>, <дуусах>[, <Хүснэгт>.<Огноо>])');
+    if (!node(n.kids[0], env) || !node(n.kids[1], env)) return null;
+    if (n.kids.length === 3) {
+      const tv = n.kids[2].s, dot = tv.indexOf('.'), rt = dot < 0 ? '' : S.table(trimS(tv.slice(0, dot)));
+      if (!rt || (!S.opaque?.(rt) && !S.column(rt, trimS(tv.slice(dot + 1))))) return bad(`workdays: «${tv}» — <Хүснэгт>.<Огноо> алга`);
+    }
+    return OK;
+  };
   const nearestCall = (n, env) => {
     const pos = [];
     let within = null;
@@ -408,6 +418,7 @@ function compiler(S, root) {
     if (f === 'balance' || f === 'change') return ledgerCall(n, env);
     if (['sumof', 'countof', 'avgof', 'minof', 'maxof', 'firstof'].includes(f)) return tableAgg(n, env);
     if (f === 'asof') return asofCall(n, env);
+    if (f === 'workdays') return workdaysCall(n, env);
     // T3b WP-N: бүлгийн нэгтгэл (groupBy-тэй map/order) ба total()
     if (['sum', 'avg', 'count', 'first'].includes(f) || ((f === 'min' || f === 'max') && env.group && n.kids.length === 1)) {
       if (!env.group) return bad(`${f}(): нэгтгэл зөвхөн groupBy-тэй бүлгийн map/order-д`);

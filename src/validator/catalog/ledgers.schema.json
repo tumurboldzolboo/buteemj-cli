@@ -10,7 +10,7 @@
   "$defs": {
     "mapValue": {
       "type": ["string", "number"],
-      "description": "Багана/FK зам, тоо, '<текст>', ledger(<Ledger>, <Хэмжигдэхүүн>), asof(...), арифметик ( + - * / )",
+      "description": "Багана/FK зам, тоо, '<текст>', ledger(<Ledger>, <Хэмжигдэхүүн>), id (хэмжээст — энэ мөр өөрөө), asof(...), арифметик ( + - * / )",
       "x-source": "cgi/src/solution/SolutionDeploy.cpp:2340"
     },
     "ledger": {

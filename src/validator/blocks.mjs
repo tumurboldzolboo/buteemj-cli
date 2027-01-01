@@ -165,7 +165,7 @@ export function ledgerErrors(S, ledgersYaml, own, foreignLedgers) {
           if (typeof v === 'number') continue;
           if (typeof v !== 'string') { warn(`map «${k}» — утга буруу`); skip = true; break; }
           const t = v.trim();
-          const e = measureSet.has(k) ? valueWalk(t, leaf, 'хоосон утга') : t.length >= 2 && t[0] === "'" && t.endsWith("'") ? '' : leaf(t);
+          const e = measureSet.has(k) ? valueWalk(t, leaf, 'хоосон утга') : t === 'id' || (t.length >= 2 && t[0] === "'" && t.endsWith("'")) ? '' : leaf(t);
           if (e) { warn(`map «${k}» — ${e}`); skip = true; break; }
         }
         if (skip) break;

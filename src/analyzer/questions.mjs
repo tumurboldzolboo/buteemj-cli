@@ -124,7 +124,9 @@ const KEYS = ['id', 'code', 'slot', 'element', 'subject', 'severity', 'ask', 'op
 const ordered = (q) => Object.fromEntries(KEYS.filter((k) => q[k] !== undefined && q[k] !== null && !(Array.isArray(q[k]) && !q[k].length)).map((k) => [k, q[k]]));
 
 // existing: questions.yaml-ийн утга (эсвэл null), generated: questionsFrom(...) → {doc, changes}
-export function mergeQuestions(existing, generated, { now = new Date().toISOString() } = {}) {
+// scope — энэ удаагийн шинжилгээ хариуцсан кодууд: бусад үүсгэгчийн (дэлгэцийн загвар UI-TEMPLATE г.м.) асуултыг хөндөхгүй
+export const ownedByAnalysis = (code) => !String(code ?? '').startsWith('UI-');
+export function mergeQuestions(existing, generated, { now = new Date().toISOString(), scope = ownedByAnalysis } = {}) {
   const old = new Map((existing?.questions ?? []).filter((q) => q && q.id).map((q) => [q.id, q]));
   const changes = { added: [], reopened: [], resolved: [], kept: 0 };
   const out = [];
@@ -139,6 +141,7 @@ export function mergeQuestions(existing, generated, { now = new Date().toISOStri
   }
   for (const [id, o] of old) {
     if (seen.has(id)) continue;
+    if (!scope(o.code)) { out.push(o); continue; }
     if (o.status === 'open' || o.status === 'answered' || o.status === 'assumed') { out.push({ ...o, status: 'resolved', resolved_at: now }); changes.resolved.push(id); } else out.push(o);
   }
   return { doc: { version: 1, questions: out.map(ordered).sort(order) }, changes };
