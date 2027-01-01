@@ -933,6 +933,52 @@ export function uiValue(v) {
   if (/^-?\d+(\.\d+)?$/.test(s)) return { kind: 'value', name: s };
   return null;
 }
+// PLAN16 A17: хуудасны блок — таб/алхмын доторхыг хавтгай болгоно
+export const flatBlocks = (bs, depth = 0) => (depth > 4 ? [] : asList(bs).flatMap((b) => [b, ...(isObj(b) ? asList(b.panes).filter(isObj).flatMap((p) => flatBlocks(p.blocks, depth + 1)) : [])]));
+const ROWS = new Set(['grid', 'kanban', 'calendar', 'map']);
+// select, visibleWhen/next, page./step. утга, view, дараалсан үйлдэл (SolutionDeploy.cpp translatePageScreen-тэй ижил мессеж)
+function pageA17(S, blocks, pnames, warn) {
+  const expr = (e, what) => { for (const m of str(e).matchAll(/(?:^|[^\w.'"])page\.([^\s()!=<>,+*/'"]+)/gu)) if (!pnames.has(m[1])) warn(`${what}: хуудасны параметр «${m[1]}» алга`); };
+  const val = (v, steps, what) => {
+    const x = str(v);
+    if (x.startsWith('page.') && !pnames.has(x.slice(5))) warn(`${what}: хуудасны параметр «${x.slice(5)}» алга`);
+    if (x.startsWith('step.') && !steps.has(x.slice(5))) warn(`${what}: өмнөх алхмын нэр «${x.slice(5)}» алга (create … as)`);
+  };
+  const col = (t, c) => S.opaque(t) || (pathOk(S, t, c) && !c.includes('.'));
+  for (const b of blocks) {
+    if (!isObj(b)) continue;
+    const type = str(b.type), t = b.table === undefined ? null : S.table(str(b.table));
+    if (['kanban', 'calendar', 'map', 'image'].includes(type) && b.table !== undefined && !t) { warn(`${type}: хүснэгт алга`); continue; }
+    if (isObj(b.filter)) for (const [c, v] of Object.entries(b.filter)) if (str(v).startsWith('page.') && !pnames.has(str(v).slice(5))) warn(`${type}: шүүлт «${c}» — хуудасны параметр «${str(v).slice(5)}» алга`);
+    if (b.select !== undefined) {
+      if (!isObj(b.select) || b.table === undefined) warn(`${type}: select — хүснэгттэй блокт {<хуудасны параметр>: id | <Багана>}`);
+      else for (const [p, c] of Object.entries(b.select)) { if (!pnames.has(p)) warn(`${type}: select — хуудасны параметр «${p}» алга`); else if (str(c) !== 'id' && t && !col(t, str(c))) warn(`${type}: select — багана «${str(c)}» алга`); }
+    }
+    if (b.visibleWhen !== undefined) expr(b.visibleWhen, `блок «${str(b.title) || type}» visibleWhen`);
+    if (type === 'steps') for (const p of asList(b.panes)) if (isObj(p) && p.next !== undefined) expr(p.next, `steps «${str(p.title)}» next`);
+    if (type !== 'grid' && ROWS.has(type) && t && isObj(b.view)) for (const [k, c] of Object.entries(b.view)) if (k !== 'cluster' && !col(t, str(c))) warn(`${type}: view.${k} «${str(c)}» алга`);
+    if (type === 'map' && !(isObj(b.view) && (b.view.point || b.view.polygon))) warn('map: view.point эсвэл view.polygon заавал');
+    if (type === 'image') { if (b.url === undefined && (!t || !col(t, str(b.column)) || b.row === undefined)) warn('image: url эсвэл table, column, row заавал'); else if (b.row !== undefined) val(b.row, new Set(), 'image row'); }
+    if (type !== 'actions') continue;
+    for (const a of asList(b.items)) {
+      if (!isObj(a)) continue;
+      const what = `actions «${str(a.label)}»`, steps = new Set();
+      let client = false;
+      if (a.visibleWhen !== undefined) expr(a.visibleWhen, `${what} visibleWhen`);
+      for (const d of asList(a.do)) {
+        const ops = isObj(d) ? ['update', 'create', 'transition', 'generate', 'param', 'page'].filter((k) => d[k] !== undefined) : [];
+        if (ops.length !== 1) { warn(`${what}: алхам бүрт update | create | transition | generate | param | page яг нэг`); continue; }
+        const op = ops[0], tn = op === 'transition' ? str(d.table) : str(d[op]), dt = ['update', 'create', 'transition'].includes(op) ? S.table(tn) : null;
+        if (op === 'param' || op === 'page') client = true; else if (client) warn(`${what}: param, page алхам төгсгөлд байна`);
+        if (['update', 'create', 'transition'].includes(op) && !dt) { warn(`${what}: хүснэгт «${tn}» алга`); continue; }
+        if (op === 'param' && isObj(d.param)) for (const k of Object.keys(d.param)) if (!pnames.has(k)) warn(`${what}: хуудасны параметр «${k}» алга`);
+        if (dt && isObj(d.set)) for (const k of Object.keys(d.set)) if (!col(dt, k)) warn(`${what}: багана «${k}» алга`);
+        for (const v of [d.row, d.comment, ...Object.values(isObj(d.set) ? d.set : {}), ...Object.values(isObj(d.params) ? d.params : {}), ...Object.values(isObj(d.param) ? d.param : {})]) if (v !== undefined) val(v, steps, what);
+        if (op === 'create' && d.as) steps.add(str(d.as));
+      }
+    }
+  }
+}
 export function uiErrors(S, screens, reports, foreign = [], generators = []) {
   const out = [];
   const scr = asList(screens).filter(isObj);
@@ -1148,13 +1194,14 @@ export function uiErrors(S, screens, reports, foreign = [], generators = []) {
           else { const t = S.table(str(p.table)); if (t && !S.opaque(t) && !S.treeParent(t)) warn(`хуудасны параметр «${nm}»: tree — «${str(p.table)}» модны (эцэгтэй) хүснэгт биш`); }
         }
       }
+      const pblocks = flatBlocks(s.blocks); // PLAN16 A17: таб/алхмын доторх блок ч
       if (isObj(s.filterPanel)) { // P-WP-22: хумисан бүлэг нь параметрийн group-ийн нэг
         const groups = new Set(asList(s.params).filter(isObj).map((p) => str(p.group)).filter(Boolean));
         for (const g of asList(s.filterPanel.collapsed)) if (!groups.has(str(g))) warn(`filterPanel.collapsed «${str(g)}» — бүлэг алга (параметрийн group)`);
       }
       // P-WP-26 (G-BLK): блокийн `toggle: shown | hidden | {label, default}`, хуудасны `toggles: {title, collapsed}` (SolutionDeploy.cpp translatePageScreen-тэй ижил мессеж)
       let anyToggle = false;
-      for (const b of asList(s.blocks)) {
+      for (const b of pblocks) {
         if (!isObj(b) || b.toggle === undefined) continue;
         const tg = b.toggle, dv = typeof tg === 'string' ? tg : isObj(tg) ? str(tg.default ?? 'shown') : '';
         const title = str(b.title) || (b.type === 'report' ? str(b.report) : '');
@@ -1167,16 +1214,17 @@ export function uiErrors(S, screens, reports, foreign = [], generators = []) {
         else if (!anyToggle) warn('toggles — toggle-тэй блок алга');
       }
       // PLAN16 A1: grid `filter: {<Багана>: <утга>}`, `form` блок (SolutionDeploy.cpp translatePageScreen-тэй ижил мессеж)
-      for (const b of asList(s.blocks)) {
-        if (!isObj(b) || (b.type !== 'form' && !(b.type === 'grid' && b.filter !== undefined))) continue;
+      for (const b of pblocks) {
+        if (!isObj(b) || (b.type !== 'form' && !(ROWS.has(b.type) && b.filter !== undefined))) continue;
         const bt = S.table(str(b.table));
         if (!bt) { if (b.type === 'form') warn(`form: хүснэгт «${str(b.table)}» алга`); continue; }
         if (S.opaque(bt)) continue;
         if (b.type === 'form') { for (const c of asList(b.columns)) if (!pathOk(S, bt, str(c)) || str(c).includes('.')) warn(`form: багана «${str(c)}» алга`); }
-        else if (isObj(b.filter)) for (const c of Object.keys(b.filter)) if (!pathOk(S, bt, c) || c.includes('.')) warn(`grid: шүүлтийн багана «${c}» алга`);
+        else if (isObj(b.filter)) for (const c of Object.keys(b.filter)) if (!pathOk(S, bt, c) || c.includes('.')) warn(`${b.type}: шүүлтийн багана «${c}» алга`);
       }
+      pageA17(S, pblocks, pnames, warn);
       // P-WP-12: `links` блок — items[{label, screen|page|report|table|url, params, roles}] (SolutionDeploy.cpp translatePageScreen-тэй ижил мессеж)
-      for (const b of asList(s.blocks)) {
+      for (const b of pblocks) {
         if (!isObj(b) || b.type !== 'links') continue;
         const items = asList(b.items).filter(isObj);
         if (!items.length) warn('links: items хоосон');
@@ -1214,7 +1262,7 @@ export function uiErrors(S, screens, reports, foreign = [], generators = []) {
           }
         }
       }
-      for (const b of asList(s.blocks)) {
+      for (const b of pblocks) {
         if (!isObj(b) || b.type !== 'report' || !isObj(b.params)) continue;
         const r = reportOf(b.report);
         const rp = r ? asList(r.params).map((p) => str(p?.name)) : null;

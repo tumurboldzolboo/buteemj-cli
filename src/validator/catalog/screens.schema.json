@@ -354,6 +354,11 @@
                       "min",
                       "max"
                     ]
+                  },
+                  "devices": {
+                    "$ref": "#/$defs/devices",
+                    "description": "Утас, таблет, компьютер дээрх байрлал",
+                    "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
                   }
                 }
               },
@@ -427,6 +432,11 @@
                       "min",
                       "max"
                     ]
+                  },
+                  "devices": {
+                    "$ref": "#/$defs/devices",
+                    "description": "Утас, таблет, компьютер дээрх байрлал",
+                    "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
                   }
                 }
               }
@@ -1103,6 +1113,11 @@
                 "minLength": 1,
                 "description": "P-WP-31 (G-GENLBL): параметрийн/асуух цонхны илгээх товчны бичиг (анхдагч — товчны label)",
                 "x-source": "cgi/src/solution/SolutionDeploy.cpp translateListUi (P-WP-31)"
+              },
+              "devices": {
+                "$ref": "#/$defs/devices",
+                "description": "Утас, таблет, компьютер дээрх байрлал",
+                "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
               }
             }
           }
@@ -1128,6 +1143,11 @@
         "template": {
           "$ref": "#/$defs/templateMark",
           "description": "Үүссэн загвар (A20)"
+        },
+        "devices": {
+          "$ref": "#/$defs/devicesView",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       }
     },
@@ -1374,6 +1394,11 @@
               "all": {
                 "type": "string",
                 "description": "«Бүх …» шошго (P-WP-22): утгагүй (шүүлтгүй) сонголт — модон параметрт товч, ref/options-д хоосон сонголт (анхдагч «Бүгд»)"
+              },
+              "hidden": {
+                "type": "boolean",
+                "description": "Шүүлтийн мөрөнд харуулахгүй — блокийн сонголтын параметр",
+                "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
               }
             }
           }
@@ -1575,6 +1600,11 @@
               ]
             }
           }
+        },
+        "devices": {
+          "$ref": "#/$defs/devicesSpan",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       }
     },
@@ -1688,6 +1718,11 @@
                       "min",
                       "max"
                     ]
+                  },
+                  "devices": {
+                    "$ref": "#/$defs/devices",
+                    "description": "Утас, таблет, компьютер дээрх байрлал",
+                    "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
                   }
                 }
               },
@@ -1760,6 +1795,11 @@
                       "min",
                       "max"
                     ]
+                  },
+                  "devices": {
+                    "$ref": "#/$defs/devices",
+                    "description": "Утас, таблет, компьютер дээрх байрлал",
+                    "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
                   }
                 }
               }
@@ -2055,6 +2095,11 @@
               ]
             }
           ]
+        },
+        "devices": {
+          "$ref": "#/$defs/devicesSpan",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       }
     },
@@ -2145,6 +2190,11 @@
             "type": "string",
             "x-ref": "role"
           }
+        },
+        "devices": {
+          "$ref": "#/$defs/devices",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       }
     },
@@ -2195,6 +2245,11 @@
               "description": "Шилжилтийн нэр (анхдагч label)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:1486",
               "x-ref": "transition"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2242,6 +2297,11 @@
               "description": "Баримтын загвар",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:1491",
               "x-ref": "document"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2298,6 +2358,11 @@
                 "type": "string",
                 "x-ref": "column"
               }
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2345,6 +2410,11 @@
               "description": "BPMN процесс (нэр/id)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:1504",
               "x-ref": "process"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2409,6 +2479,11 @@
               "minLength": 1,
               "description": "P-WP-31 (G-GENLBL): параметрийн/асуух цонхны илгээх товчны бичиг (анхдагч — товчны label)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateListUi (P-WP-31)"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2456,6 +2531,11 @@
               "description": "Нээх тайлан",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:1508",
               "x-ref": "report"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2503,6 +2583,11 @@
               "description": "Шилжих дэлгэц (PLAN13 S5): page дэлгэцийн slug/id → /p/<slug>; form дэлгэцийн id → тэр формоор (энэ бичлэг эсвэл FK-аар холбогдсон бичлэг)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:1588",
               "x-ref": "screen"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2562,6 +2647,11 @@
                 ]
               },
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateFormScreen (P-WP-27)"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -2606,6 +2696,11 @@
               "type": "string",
               "description": "Баталгаажуулах асуулт (анхдагч «Энэ бичлэгийг устгах уу?»)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:translateFormScreen"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           },
           "description": "P-WP-29 (F-DEL): формын «Устгах» товч (label анхдагч «Устгах») — roles.csv Устгах эрх, товчны roles/`товч:` объект; хатуу горимд формын контекстоор устгахад энэ товч хэрэглэгчид харагдах ёстой; states.mmd `locked` төлөвт харагдахгүй (сервер 400)"
@@ -2679,6 +2774,11 @@
               "type": "boolean",
               "description": "Утга онооод бичлэгийг шууд хадгалах (байгаа бичлэгт; талбарын эрхийг сервер хүчилнэ)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:translateFormScreen"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           },
           "description": "P-WP-29 (G-SETBTN): товчоор талбар(ууд)-д утга оноох — товчны roles/visibleWhen, Өөрчлөх эрх; зөвхөн унших талбарыг алгасна"
@@ -2844,6 +2944,16 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
             }
           },
           "description": "KPI блок: source (хүснэгтийн count|sum|avg|min|max) эсвэл metric (metrics.yaml үзүүлэлт) — аль нэг"
@@ -2883,6 +2993,16 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
             }
           }
         },
@@ -3011,7 +3131,7 @@
             },
             "filter": {
               "type": "object",
-              "description": "Тогтмол шүүлт {<Багана>: <утга>} — төлөв нэрээр (PLAN16 A1)",
+              "description": "Шүүлт {<Багана>: <утга> | page.<параметр>} — төлөв нэрээр; хоосон параметр шүүхгүй",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen",
               "additionalProperties": {
                 "type": [
@@ -3019,6 +3139,25 @@
                   "number",
                   "boolean"
                 ]
+              }
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "select": {
+              "type": "object",
+              "description": "Мөр сонгоход (form — үүсгэхэд) хуудасны параметрт бичнэ: {<параметр>: id | <Багана>}",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string"
               }
             }
           }
@@ -3115,6 +3254,16 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
             }
           }
         },
@@ -3165,6 +3314,16 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
             }
           }
         },
@@ -3290,6 +3449,16 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
             }
           },
           "description": "Холбоос/товчны мөр (P-WP-12): дэлгэц, хуудас, тайлан, хүснэгт, URL руу — хэрэглэгчийн эрхээр шүүгдэнэ"
@@ -3335,6 +3504,16 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
             }
           },
           "description": "Чөлөөт бичвэр (PLAN16 A1)"
@@ -3392,9 +3571,808 @@
             },
             "toggle": {
               "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "select": {
+              "type": "object",
+              "description": "Мөр сонгоход (form — үүсгэхэд) хуудасны параметрт бичнэ: {<параметр>: id | <Багана>}",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string"
+              }
             }
           },
           "description": "Хуудсан дээрх шинэ бичлэгийн маягт — Үүсгэх эрхтэй хэрэглэгчид (PLAN16 A1)"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "table"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "kanban"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "table": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1719",
+              "x-ref": "table"
+            },
+            "sort": {
+              "type": "array",
+              "description": "Эрэмбэ (эхнийх)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "description": "Эрэмбийн багана",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+                    "x-ref": "column"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "description": "Чиглэл (анхдагч asc)",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  }
+                },
+                "required": [
+                  "field"
+                ]
+              }
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Мөрийн тоо (1–500)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1726",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "filter": {
+              "type": "object",
+              "description": "Шүүлт {<Багана>: <утга> | page.<параметр>} — төлөв нэрээр; хоосон параметр шүүхгүй",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "select": {
+              "type": "object",
+              "description": "Мөр сонгоход (form — үүсгэхэд) хуудасны параметрт бичнэ: {<параметр>: id | <Багана>}",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "view": {
+              "type": "object",
+              "description": "Харагдацын баганууд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Картын гарчиг",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "subtitle": {
+                  "type": "string",
+                  "description": "Картын дэд мөр",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                }
+              }
+            }
+          },
+          "description": "Төлөвөөр баганалсан самбар — чирэхэд шилжилт (эрхээр)"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "table",
+            "view"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "calendar"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "table": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1719",
+              "x-ref": "table"
+            },
+            "sort": {
+              "type": "array",
+              "description": "Эрэмбэ (эхнийх)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "description": "Эрэмбийн багана",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+                    "x-ref": "column"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "description": "Чиглэл (анхдагч asc)",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  }
+                },
+                "required": [
+                  "field"
+                ]
+              }
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Мөрийн тоо (1–500)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1726",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "filter": {
+              "type": "object",
+              "description": "Шүүлт {<Багана>: <утга> | page.<параметр>} — төлөв нэрээр; хоосон параметр шүүхгүй",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "select": {
+              "type": "object",
+              "description": "Мөр сонгоход (form — үүсгэхэд) хуудасны параметрт бичнэ: {<параметр>: id | <Багана>}",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "view": {
+              "type": "object",
+              "description": "Харагдацын баганууд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": false,
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "description": "Эхлэх",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "end": {
+                  "type": "string",
+                  "description": "Дуусах",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Гарчиг",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "group": {
+                  "type": "string",
+                  "description": "Бүлэг/нөөц",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                }
+              },
+              "required": [
+                "start"
+              ]
+            }
+          },
+          "description": "Сарын хуанли"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "table",
+            "view"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "map"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "table": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1719",
+              "x-ref": "table"
+            },
+            "sort": {
+              "type": "array",
+              "description": "Эрэмбэ (эхнийх)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "description": "Эрэмбийн багана",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+                    "x-ref": "column"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "description": "Чиглэл (анхдагч asc)",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:1725",
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  }
+                },
+                "required": [
+                  "field"
+                ]
+              }
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Мөрийн тоо (1–500)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1726",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "filter": {
+              "type": "object",
+              "description": "Шүүлт {<Багана>: <утга> | page.<параметр>} — төлөв нэрээр; хоосон параметр шүүхгүй",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "select": {
+              "type": "object",
+              "description": "Мөр сонгоход (form — үүсгэхэд) хуудасны параметрт бичнэ: {<параметр>: id | <Багана>}",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "view": {
+              "type": "object",
+              "description": "Харагдацын баганууд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": false,
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "description": "«өргөрөг,уртраг» текст",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "polygon": {
+                  "type": "string",
+                  "description": "GeoJSON бүс",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Шошго",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Өнгөөр ялгах",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                  "x-ref": "column"
+                },
+                "cluster": {
+                  "type": "boolean",
+                  "description": "Ойрын цэгийг бүлэглэх",
+                  "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+                }
+              }
+            }
+          },
+          "description": "Газрын зураг"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "image"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "url": {
+              "type": "string",
+              "description": "https://… эсвэл /-ээр эхэлсэн зам",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "pattern": "^(https://[^\\s\"'<>\\\\]+|/[^\\s/\"'<>\\\\:][^\\s\"'<>\\\\:]*)$"
+            },
+            "table": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1719",
+              "x-ref": "table"
+            },
+            "column": {
+              "type": "string",
+              "description": "Файлын талбар",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "x-ref": "column"
+            },
+            "row": {
+              "type": "string",
+              "description": "Мөр: page.<параметр>",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "alt": {
+              "type": "string",
+              "description": "Тайлбар бичиг (дэлгэц уншигчид)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            }
+          },
+          "description": "Зураг: тогтмол (url) эсвэл бичлэгийн файлын талбар (table, column, row)"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "panes"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "tabs"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "panes": {
+              "type": "array",
+              "description": "Хуудаснууд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "blocks"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Гарчиг",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                    "minLength": 1
+                  },
+                  "blocks": {
+                    "type": "array",
+                    "description": "Доторх блокууд",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                    "items": {
+                      "$ref": "#/$defs/block"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "Таб — доторх блокуудтай"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "panes"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "steps"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "panes": {
+              "type": "array",
+              "description": "Хуудаснууд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "blocks"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Гарчиг",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                    "minLength": 1
+                  },
+                  "blocks": {
+                    "type": "array",
+                    "description": "Доторх блокууд",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                    "items": {
+                      "$ref": "#/$defs/block"
+                    }
+                  },
+                  "next": {
+                    "type": "string",
+                    "description": "Дараагийн алхамд шилжих нөхцөл: page.<параметр> != ''",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+                  }
+                }
+              }
+            }
+          },
+          "description": "Дараалсан алхам — «Дараах» нь next нөхцөлөөр"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "Блокийн төрөл",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1699",
+              "const": "actions"
+            },
+            "title": {
+              "type": "string",
+              "description": "Гарчиг",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1701"
+            },
+            "span": {
+              "type": "integer",
+              "description": "Өргөн (1–12)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1700",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "roles": {
+              "type": "array",
+              "description": "Блокийг харах үүргүүд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+              "items": {
+                "type": "string",
+                "x-ref": "role"
+              }
+            },
+            "toggle": {
+              "$ref": "#/$defs/blockToggle"
+            },
+            "devices": {
+              "$ref": "#/$defs/devicesSpan",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "visibleWhen": {
+              "type": "string",
+              "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "items": {
+              "type": "array",
+              "description": "Товчнууд",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "do"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "description": "Товчны бичиг",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                    "minLength": 1
+                  },
+                  "primary": {
+                    "type": "boolean",
+                    "description": "Үндсэн товч",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+                  },
+                  "confirm": {
+                    "type": "string",
+                    "description": "Батлуулах асуулт",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+                  },
+                  "visibleWhen": {
+                    "type": "string",
+                    "description": "Харагдах нөхцөл — хуудасны параметрээр: page.<параметр> != '' (эрх биш)",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "description": "Блокийг харах үүргүүд",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:1740",
+                    "items": {
+                      "type": "string",
+                      "x-ref": "role"
+                    }
+                  },
+                  "do": {
+                    "type": "array",
+                    "description": "Алхмууд дарааллаар",
+                    "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "$ref": "#/$defs/pageStep"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "Товч — дараалсан үйлдлийг нэг transaction-аар (аль нэг нь унавал бүгд буцна)"
         }
       ]
     },
@@ -3490,6 +4468,11 @@
           "type": "string",
           "description": "Байрлал: энэ гарчигтай табын ард (анхдагч — төгсгөлд); эзэмшигчийн эсвэл өмнө нэмэгдсэн өргөтгөлийн таб",
           "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+        },
+        "devices": {
+          "$ref": "#/$defs/devices",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       }
     },
@@ -3570,6 +4553,11 @@
               ]
             }
           ]
+        },
+        "devices": {
+          "$ref": "#/$defs/devicesSpan",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       }
     },
@@ -3625,6 +4613,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -3677,6 +4670,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -3738,6 +4736,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -3790,6 +4793,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -3859,6 +4867,11 @@
               "minLength": 1,
               "description": "P-WP-31 (G-GENLBL): параметрийн/асуух цонхны илгээх товчны бичиг (анхдагч — товчны label)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateListUi (P-WP-31)"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -3911,6 +4924,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -3963,6 +4981,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           }
         },
@@ -4012,6 +5035,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           },
           "description": "P-WP-29 (F-DEL): формын «Устгах» товч (label анхдагч «Устгах») — roles.csv Устгах эрх, товчны roles/`товч:` объект; хатуу горимд формын контекстоор устгахад энэ товч хэрэглэгчид харагдах ёстой; states.mmd `locked` төлөвт харагдахгүй (сервер 400)"
@@ -4090,6 +5118,11 @@
               "type": "string",
               "description": "Байрлал: энэ нэртэй товчны ард (анхдагч — төгсгөлд)",
               "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension"
+            },
+            "devices": {
+              "$ref": "#/$defs/devices",
+              "description": "Утас, таблет, компьютер дээрх байрлал",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
             }
           },
           "description": "P-WP-29 (G-SETBTN): товчоор талбар(ууд)-д утга оноох — товчны roles/visibleWhen, Өөрчлөх эрх; зөвхөн унших талбарыг алгасна"
@@ -5062,6 +6095,11 @@
           "minLength": 1,
           "description": "P-WP-31 (G-GENLBL): параметрийн/асуух цонхны илгээх товчны бичиг (анхдагч — товчны label)",
           "x-source": "cgi/src/solution/SolutionDeploy.cpp translateListUi (P-WP-31)"
+        },
+        "devices": {
+          "$ref": "#/$defs/devices",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       }
     },
@@ -5199,6 +6237,11 @@
           "type": "string",
           "description": "Байрлал: энэ нэртэй (эзэмшигчийн) талбарын ард; анхдагч — хэсгийн төгсгөлд",
           "x-source": "cgi/src/solution/SolutionDeploy.cpp translateScreenExtension (P-WP-51)"
+        },
+        "devices": {
+          "$ref": "#/$defs/devicesSpan",
+          "description": "Утас, таблет, компьютер дээрх байрлал",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
         }
       },
       "required": [
@@ -5234,6 +6277,396 @@
           "description": "Эх шаардлагын дугаарууд (A21)"
         }
       }
+    },
+    "devicesSpan": {
+      "type": "object",
+      "description": "Төхөөрөмжийн байрлал (PLAN16 A16): phone < 768 px, tablet 768–1199, desktop ≥ 1200. Заагаагүй хэмжээнд энгийн байрлал",
+      "properties": {
+        "phone": {
+          "type": "object",
+          "description": "Утас (< 768 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "hide": {
+              "type": "boolean",
+              "description": "Энэ хэмжээнд нуух (эрх биш — өгөгдөл хэвээр ирнэ; маягтын нуусан талбарыг хэрэглэгч «Бүх талбар»-аар гаргана)",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999,
+              "description": "Байрлал: 1 — эхэнд; заагаагүй нь бичсэн дарааллаараа үлдсэн байранд",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "span": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "Энэ хэмжээн дэх өргөн, 12 баганаас",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        },
+        "tablet": {
+          "type": "object",
+          "description": "Таблет (768–1199 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "hide": {
+              "type": "boolean",
+              "description": "Энэ хэмжээнд нуух (эрх биш — өгөгдөл хэвээр ирнэ; маягтын нуусан талбарыг хэрэглэгч «Бүх талбар»-аар гаргана)",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999,
+              "description": "Байрлал: 1 — эхэнд; заагаагүй нь бичсэн дарааллаараа үлдсэн байранд",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "span": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "Энэ хэмжээн дэх өргөн, 12 баганаас",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        },
+        "desktop": {
+          "type": "object",
+          "description": "Компьютер (≥ 1200 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "hide": {
+              "type": "boolean",
+              "description": "Энэ хэмжээнд нуух (эрх биш — өгөгдөл хэвээр ирнэ; маягтын нуусан талбарыг хэрэглэгч «Бүх талбар»-аар гаргана)",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999,
+              "description": "Байрлал: 1 — эхэнд; заагаагүй нь бичсэн дарааллаараа үлдсэн байранд",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "span": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "description": "Энэ хэмжээн дэх өргөн, 12 баганаас",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        }
+      }
+    },
+    "devices": {
+      "type": "object",
+      "description": "Төхөөрөмжийн байрлал (PLAN16 A16): phone < 768 px, tablet 768–1199, desktop ≥ 1200. Заагаагүй хэмжээнд энгийн байрлал",
+      "properties": {
+        "phone": {
+          "type": "object",
+          "description": "Утас (< 768 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "hide": {
+              "type": "boolean",
+              "description": "Энэ хэмжээнд нуух (эрх биш — өгөгдөл хэвээр ирнэ; маягтын нуусан талбарыг хэрэглэгч «Бүх талбар»-аар гаргана)",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999,
+              "description": "Байрлал: 1 — эхэнд; заагаагүй нь бичсэн дарааллаараа үлдсэн байранд",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        },
+        "tablet": {
+          "type": "object",
+          "description": "Таблет (768–1199 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "hide": {
+              "type": "boolean",
+              "description": "Энэ хэмжээнд нуух (эрх биш — өгөгдөл хэвээр ирнэ; маягтын нуусан талбарыг хэрэглэгч «Бүх талбар»-аар гаргана)",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999,
+              "description": "Байрлал: 1 — эхэнд; заагаагүй нь бичсэн дарааллаараа үлдсэн байранд",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        },
+        "desktop": {
+          "type": "object",
+          "description": "Компьютер (≥ 1200 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "hide": {
+              "type": "boolean",
+              "description": "Энэ хэмжээнд нуух (эрх биш — өгөгдөл хэвээр ирнэ; маягтын нуусан талбарыг хэрэглэгч «Бүх талбар»-аар гаргана)",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999,
+              "description": "Байрлал: 1 — эхэнд; заагаагүй нь бичсэн дарааллаараа үлдсэн байранд",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        }
+      }
+    },
+    "devicesView": {
+      "type": "object",
+      "description": "Төхөөрөмжийн байрлал (PLAN16 A16): phone < 768 px, tablet 768–1199, desktop ≥ 1200. Заагаагүй хэмжээнд энгийн байрлал",
+      "properties": {
+        "phone": {
+          "type": "object",
+          "description": "Утас (< 768 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "view": {
+              "type": "string",
+              "enum": [
+                "table",
+                "cards"
+              ],
+              "description": "Жагсаалтын хэлбэр: table — хүснэгт, cards — мөр бүр карт",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        },
+        "tablet": {
+          "type": "object",
+          "description": "Таблет (768–1199 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "view": {
+              "type": "string",
+              "enum": [
+                "table",
+                "cards"
+              ],
+              "description": "Жагсаалтын хэлбэр: table — хүснэгт, cards — мөр бүр карт",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        },
+        "desktop": {
+          "type": "object",
+          "description": "Компьютер (≥ 1200 px)",
+          "x-source": "cgi/src/screen/Screen.cpp:deviceRules",
+          "properties": {
+            "view": {
+              "type": "string",
+              "enum": [
+                "table",
+                "cards"
+              ],
+              "description": "Жагсаалтын хэлбэр: table — хүснэгт, cards — мөр бүр карт",
+              "x-source": "cgi/src/screen/Screen.cpp:deviceRules"
+            }
+          }
+        }
+      }
+    },
+    "pageStep": {
+      "description": "Дараалсан үйлдлийн алхам",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "update",
+            "row",
+            "set"
+          ],
+          "additionalProperties": false,
+          "description": "Мөр засах",
+          "properties": {
+            "update": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "x-ref": "table"
+            },
+            "row": {
+              "type": "string",
+              "description": "Мөр: page.<параметр> | step.<нэр>",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "set": {
+              "type": "object",
+              "description": "{<Багана>: <утга>} — литерал | page.<параметр> | step.<нэр> | user.code | today | now",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "create"
+          ],
+          "additionalProperties": false,
+          "description": "Мөр үүсгэх",
+          "properties": {
+            "create": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "x-ref": "table"
+            },
+            "set": {
+              "type": "object",
+              "description": "{<Багана>: <утга>} — литерал | page.<параметр> | step.<нэр> | user.code | today | now",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "as": {
+              "type": "string",
+              "description": "Нэр — дараагийн алхамд step.<нэр>",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "pattern": "^[^\\s.]+$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "transition",
+            "table",
+            "row"
+          ],
+          "additionalProperties": false,
+          "description": "Төлөв шилжүүлэх",
+          "properties": {
+            "transition": {
+              "type": "string",
+              "description": "Шилжилтийн нэр",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "table": {
+              "type": "string",
+              "description": "Хүснэгт",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "x-ref": "table"
+            },
+            "row": {
+              "type": "string",
+              "description": "Мөр: page.<параметр> | step.<нэр>",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "comment": {
+              "type": "string",
+              "description": "Тайлбар",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "generate"
+          ],
+          "additionalProperties": false,
+          "description": "Генератор ажиллуулах",
+          "properties": {
+            "generate": {
+              "type": "string",
+              "description": "Генератор",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "x-ref": "generator"
+            },
+            "row": {
+              "type": "string",
+              "description": "Баримтын мөр (on: генераторт)",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "params": {
+              "type": "object",
+              "description": "Параметр",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "param"
+          ],
+          "additionalProperties": false,
+          "description": "Хуудасны параметр тавих (төгсгөлд)",
+          "properties": {
+            "param": {
+              "type": "object",
+              "description": "{<параметр>: <утга>}",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "page"
+          ],
+          "additionalProperties": false,
+          "description": "Хуудас руу шилжих (төгсгөлд)",
+          "properties": {
+            "page": {
+              "type": "string",
+              "description": "Хуудасны slug",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)"
+            },
+            "params": {
+              "type": "object",
+              "description": "Параметр",
+              "x-source": "cgi/src/solution/SolutionDeploy.cpp:translatePageScreen (PLAN16 A17)",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
