@@ -395,6 +395,10 @@ export function screenErrors(S, screens, groups = null, contexts = null, xref = 
             if (why) warn(`талбар «${fld}»: ${why} — ${AUDIT_RO}, алгасав`);
             continue;
           }
+          if (['scan', 'weight'].includes(f.widget)) { // PLAN16 A32
+            const kd = S.fk(tbl, fld) ? 'fk' : colKind(S.colType(tbl, fld));
+            if (f.widget === 'weight' ? kd !== 'number' : !['fk', 'number', 'text'].includes(kd)) warn(`талбар «${fld}»: widget ${f.widget} — ${f.widget === 'weight' ? 'тоон' : 'текст, тоо, лавлах'} багана биш, ердийн талбар болно`);
+          }
           if (isObj(f.lookup)) {
             const ref = S.fk(tbl, fld);
             if (!ref) warn(`талбар «${fld}»: lookup — FK багана биш, алгасав`);

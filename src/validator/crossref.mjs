@@ -3,6 +3,7 @@
 // (бүх `requires` уншигдсан) — эс бөгөөс суусан/цөмийн хүснэгт рүү заах боломжтой тул шалгахгүй.
 //   ctx: {files, yaml, fileOf, listed, tables: Map<нэр, {orgScoped, columns}>, foreignTables, foreignLedgers, foreignContexts, hasTable, strict, machines, required, add}
 
+import { checkCapacity } from '../capacity/model.mjs';
 import { makeSchema, ledgerInfos, generatorError, metricErrors, layoutError } from './compile.mjs';
 import { ledgerErrors, screenErrors, reportErrors, uiErrors, endpointErrors, screenOutline, extensionErrors, extensionAsScreen, listOutline, listExtensionErrors, listExtensionAsScreen, filterName } from './blocks.mjs';
 import { parseRoles } from './parsers.mjs';
@@ -311,6 +312,37 @@ export function crossCheck(ctx) {
       if (dir === 'reference' && t.orgScoped) add('ref', 'warning', 'reference_org', d.file, d.line, `reference: «${d.table}» байгууллагын хүрээтэй — системийн лавлах нь глобал (\`Note: 'orgScoped: false'\`) хүснэгтэд; байгууллага бүрийн анхны өгөгдлийг defaults/-д`);
       if (dir === 'defaults' && !t.orgScoped) add('ref', 'warning', 'defaults_global', d.file, d.line, `defaults: «${d.table}» глобал (\`orgScoped: false\`) хүснэгт — байгууллагад хуулах зүйлгүй; системийн лавлахыг reference/-д`);
     }
+  }
+
+  // ---- PLAN16 A22: хүлээгдэж буй ачаалал (manifest capacity)
+  for (const x of checkCapacity(ctx.manifest?.capacity, { hasTable: (t) => hasTable(t) || !!ctx.foreignTables?.has(t) || !strict,
+    transitionsOf: (t) => (tables.has(t) ? machines.filter((m) => m.table === t).flatMap((m) => m.transitions.map((y) => str(y.caption))) : null) })) add('ref', 'error', x.code, 'manifest.yaml', 0, x.message);
+
+  // ---- PLAN16 A26: хадгалах хугацаа (jobs.yaml retention)
+  const jobFile = fileOf('jobs', 'jobs.yaml');
+  for (const r of asList(yaml[jobFile]?.retention)) {
+    const t = tables.get(str(r?.table)), bad = (m) => add('ref', 'error', 'retention_ref', jobFile, 0, `retention «${str(r?.table)}»: ${m}`);
+    if (!t) { if (strict && !hasTable(str(r?.table))) bad('хүснэгт ERD-д алга'); continue; }
+    if (r.history === undefined && !r.records) bad('`history` эсвэл `records` заавал');
+    if (r.records) {
+      const c = t.columns.find((x) => x.name === str(r.records.date));
+      if (!c || !/^(date|timestamp)/.test(c.type)) bad(`«${str(r.records.date)}» — огнооны багана биш`);
+      const sts = new Set(machines.filter((m) => m.table === str(r.table)).flatMap((m) => m.states.map((s) => str(s.caption ?? s.name))));
+      for (const s of asList(r.records.states)) if (!sts.has(str(s))) bad(`төлөв «${str(s)}» алга`);
+    }
+  }
+
+  // ---- төлөвийн багана enum байж болохгүй: платформ төлөвийн КОД хадгалдаг тул enum-ийн нэрийн жагсаалт бичилт бүрийг унагана
+  for (const m of machines) {
+    const c = tables.get(m.table)?.columns.find((x) => x.name === m.column);
+    if (c?.type === 'enum') add('ref', 'error', 'state_enum', fileOf('erd', 'erd.dbml') ?? 'erd.dbml', c.line ?? 0, `«${m.table}.${m.column}» — төлөвийн машины багана enum байж болохгүй; \`text(30)\` болго (утгыг states.mmd тодорхойлно)`);
+  }
+
+  // ---- PLAN16 A24: төхөөрөмжийн дугаарын муж — зөвхөн алгасалт зөвшөөрсөн, үүсгэхэд олгодог дугаарлалттай хүснэгтэд
+  const offFile = fileOf('screens', 'screens.yaml'), offNum = fileOf('numbering', 'numbering.yaml');
+  for (const s of asList(yaml[offFile]?.screens)) if (s?.offline?.numbers) {
+    const own = asList(yaml[offNum]?.rules).filter((r) => r?.table === s.table && (r.when ?? 'create') === 'create');
+    if (!own.some((r) => r.gaps === true)) add('ref', 'error', 'offline_numbers', offFile, 0, `offline.numbers: «${s.table}»-д numbering.yaml-ийн \`gaps: true\` дүрэм хэрэгтэй — урьдчилан олгосон ч ашиглаагүй дугаар алгасагдана`);
   }
 
   // ---- PLAN16 A6: үл нийцэх эрх (manifest permissions.conflicts) — SolutionDeploy.cpp §6b-тэй ижил
@@ -633,6 +665,8 @@ export function crossCheck(ctx) {
       }
       for (const k of ['match', 'sum']) for (const c of asList(s[k])) if (!(str(c) in cols)) bad('import_column', `алхам «${sn}» ${k}: «${str(c)}» нь columns-д байх ёстой`);
       if (s.onMatch && s.onMatch !== 'error' && !asList(s.match).length) bad('import_step', `алхам «${sn}»: onMatch-д \`match\` заавал`);
+      if (g.distribute) for (const x of asList(yaml[fileOf('generators', 'generators.yaml')]?.generators)) // A28: багцаар идэвхждэг — мөр бүрийн үйл явдал гарахгүй
+        if (str(x?.trigger?.table) === str(s.table)) add('ref', 'warning', 'import_distribute', impFile, 0, `imports.yaml «${name}»: «${str(s.table)}»-ийн үйл явдлын генератор «${str(x.name)}» түгээлт идэвхжихэд ажиллахгүй`);
     }
   }
   if (!strict) return;
@@ -689,6 +723,8 @@ export function crossCheck(ctx) {
     for (const o of asList(v.organisations)) for (const u of asList(o?.users)) for (const x of asList(u?.roles)) addG(x);
   }
   for (const m of machines) for (const tr of m.transitions) if (!tr.create) for (const w of String(tr.who ?? '').split(',')) addG(w);
+  for (const g of asList(yaml[impFile]?.imports)) for (const r of asList(g?.distribute?.approvers)) // A28
+    if (!groups.has(str(r).toLowerCase())) add('ref', 'error', 'import_role', impFile, 0, `imports.yaml «${str(g.name)}»: distribute.approvers — үүрэг «${str(r)}» энэ багцад алга (roles.csv)`);
   // WP-T: `extends: <дэлгэц>` — requires-ийн багцын form дэлгэц; нэр (талбар, хүү grid, үүрэг) эзэмшигчийн хүснэгт + энэ багц + requires-ээр
   const extScreens = [], extLists = [];
   const seenExt = new Set();

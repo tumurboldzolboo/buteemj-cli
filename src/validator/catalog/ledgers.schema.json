@@ -41,6 +41,7 @@
         "measures": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Хэмжигдэхүүнүүд (тоон)", "x-source": "cgi/src/solution/SolutionDeploy.cpp:2299" },
         "nonNegative": { "type": "array", "items": { "type": "string" }, "description": "Сөрөг болохыг хориглох хэмжигдэхүүнүүд", "x-source": "cgi/src/solution/SolutionDeploy.cpp:2308" },
         "balanced": { "type": "string", "description": "Баримт бүрээр нийлбэр 0 байх хэмжигдэхүүн (давхар бичилт)", "x-source": "cgi/src/solution/SolutionDeploy.cpp:2309" },
+        "totals": { "type": "string", "enum": ["deferred", "sync"], "description": "Сарын нийлбэрийг бичих: deferred (анхдагч) — түгжээгүй, арын ажил нэгтгэнэ, үлдэгдэл хоцрохгүй; sync — баримттай хамт. Хязгаартай (nonNegative, limitBy) ба `cost`-той бүртгэл үргэлж sync (PLAN16 A23)", "x-source": "schema/postgresql/99zzb-ledger-deferred-totals.sql" },
         "limitBy": {
           "type": "object",
           "required": ["ledger"],

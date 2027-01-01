@@ -34,7 +34,7 @@
           "default": {
             "type": "string",
             "x-expr": "x0",
-            "description": "Сонгоогүй үеийн анхдагч: хүснэгтийн мөрийн нөхцөл (user.code, now, today, FK зам) — тохирох эхний мөр (жишээ нь `Ажилтан == user.code and Эхлэх цаг <= now and Дуусах цаг >= now`)",
+            "description": "Сонгоогүй үеийн анхдагч: хүснэгтийн мөрийн нөхцөл (user.code, now, today, FK зам) — тохирох эхний мөр (жишээ нь `Ажилтан == user.code and Эхлэх цаг <= now and Дуусах цаг >= now`). `device.class` (table-гүй) — админы бүртгэсэн төхөөрөмжийн ангилал (personal | shared | өөрийн нэр; PLAN16 A35): хэрэглэгч сонгохгүй, эрх, дүрэмд user.<Нэр>-ээр",
             "x-source": "cgi/src/solution/SolutionDeploy.cpp:4960"
           }
         }

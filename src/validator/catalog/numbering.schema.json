@@ -62,6 +62,11 @@
             "type": "string",
             "description": "Хуваалцсан тоолуурын нэр",
             "x-source": "cgi/src/solution/SolutionDeploy.cpp:2226"
+          },
+          "gaps": {
+            "type": "boolean",
+            "description": "true — дугаар алгасаж болно: олон хэрэглэгч зэрэг хадгалахад бие биеэ хүлээхгүй, хадгалалт нь буцсан баримтын дугаар ашиглагдахгүй үлдэнэ (PLAN16 A23; анхдагч false — завсаргүй)",
+            "x-source": "schema/postgresql/99zzb-ledger-deferred-totals.sql"
           }
         }
       }

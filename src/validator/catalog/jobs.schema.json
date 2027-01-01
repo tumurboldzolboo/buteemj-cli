@@ -78,6 +78,64 @@
           }
         }
       }
+    },
+    "retention": {
+      "type": "array",
+      "description": "Хадгалах хугацаа (PLAN16 A26; ST1957, worker өдөр бүр): хугацаа нь дууссан түүх, мөрийг устгана. Өөр бичлэг лавласан эсвэл үлдэгдлийн хөдөлгөөнтэй мөрийг устгахгүй, алгасна",
+      "x-source": "cgi/src/solution/SolutionDeploy.cpp:retention",
+      "items": {
+        "type": "object",
+        "required": [
+          "table"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Хүснэгт",
+            "x-source": "cgi/src/solution/SolutionDeploy.cpp:retention"
+          },
+          "history": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1200,
+            "description": "Бичлэгийн өөрчлөлтийн түүхийг хэдэн сар хадгалах",
+            "x-source": "cgi/src/solution/SolutionDeploy.cpp:retention"
+          },
+          "records": {
+            "type": "object",
+            "required": [
+              "months",
+              "date"
+            ],
+            "additionalProperties": false,
+            "description": "Мөрийг өөрийг нь устгах (буцаах боломжгүй)",
+            "x-source": "cgi/src/solution/SolutionDeploy.cpp:retention",
+            "properties": {
+              "months": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1200,
+                "description": "Хэдэн сарын дараа",
+                "x-source": "cgi/src/solution/SolutionDeploy.cpp:retention"
+              },
+              "date": {
+                "type": "string",
+                "description": "Хугацааг тоолох огнооны багана",
+                "x-source": "cgi/src/solution/SolutionDeploy.cpp:retention"
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Зөвхөн эдгээр төлөвт байгаа мөр",
+                "x-source": "cgi/src/solution/SolutionDeploy.cpp:retention"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

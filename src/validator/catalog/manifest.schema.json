@@ -390,6 +390,147 @@
       ],
       "description": "PLAN15 C5 — questions.yaml-ийн нээлттэй blocking/important асуулт: enforce — plan-ийн алдаа (apply хаагдана), warn — анхааруулга, off (анхдагч) — үл тооно",
       "x-source": "cgi/src/solution/SolutionDeploy.cpp (PLAN15 C5)"
+    },
+    "capacity": {
+      "type": "object",
+      "description": "Хүлээгдэж буй ачаалал (PLAN16 A22): бизнесийн тоо хэмжээ. Платформ горимыг эндээс санал болгоно, ачаалал үүсгэгч эндээс ажиллана",
+      "x-source": "scripts/capacity/model.mjs",
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "description": "Зангилаа (салбар, цэг, анги …)-ны тоо; table — зангилааг илэрхийлэх хүснэгт",
+          "x-source": "scripts/capacity/model.mjs",
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 1
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "count"
+              ],
+              "properties": {
+                "count": {
+                  "type": "number",
+                  "description": "Зангилааны тоо",
+                  "x-source": "scripts/capacity/model.mjs",
+                  "minimum": 1
+                },
+                "table": {
+                  "type": "string",
+                  "description": "Зангилааны хүснэгт",
+                  "x-source": "scripts/capacity/model.mjs"
+                }
+              }
+            }
+          ]
+        },
+        "devices": {
+          "type": "number",
+          "description": "Зэрэг ажиллах төхөөрөмж, хэрэглэгчийн тоо",
+          "x-source": "scripts/capacity/model.mjs",
+          "minimum": 0
+        },
+        "peakHourShare": {
+          "type": "number",
+          "description": "Хамгийн ачаалалтай цагт ногдох өдрийн хувь (0–1; анхдагч 0.15)",
+          "x-source": "scripts/capacity/model.mjs",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "reserve": {
+          "type": "number",
+          "description": "Нөөцийн үржүүлэгч (анхдагч 3)",
+          "x-source": "scripts/capacity/model.mjs",
+          "minimum": 1
+        },
+        "documents": {
+          "type": "array",
+          "description": "Өндөр давтамжтай баримтууд",
+          "x-source": "scripts/capacity/model.mjs",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "table",
+              "perDay"
+            ],
+            "properties": {
+              "table": {
+                "type": "string",
+                "description": "Баримтын хүснэгт",
+                "x-source": "scripts/capacity/model.mjs"
+              },
+              "perDay": {
+                "type": "number",
+                "description": "Бүх байгууллагад өдөрт үүсэх тоо",
+                "x-source": "scripts/capacity/model.mjs",
+                "minimum": 0
+              },
+              "lines": {
+                "type": "object",
+                "description": "Мөрийн хүснэгт → нэг баримтад дунджаар хэдэн мөр",
+                "x-source": "scripts/capacity/model.mjs",
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "transition": {
+                "type": "string",
+                "description": "Хадгалмагц хийгдэх шилжилт (товчны нэр)",
+                "x-source": "scripts/capacity/model.mjs"
+              }
+            }
+          }
+        },
+        "goals": {
+          "type": "object",
+          "description": "Зорилго",
+          "x-source": "scripts/capacity/model.mjs",
+          "additionalProperties": false,
+          "properties": {
+            "saveMs": {
+              "type": "number",
+              "description": "Баримт хадгалах хариу p95, мс (анхдагч 500)",
+              "x-source": "scripts/capacity/model.mjs",
+              "exclusiveMinimum": 0
+            },
+            "lagSeconds": {
+              "type": "number",
+              "description": "Хойшлуулсан тооцооны зөвшөөрөх хоцрогдол p95, сек (анхдагч 60)",
+              "x-source": "scripts/capacity/model.mjs",
+              "exclusiveMinimum": 0
+            },
+            "reportMs": {
+              "type": "number",
+              "description": "Тайлангийн хариу p95, мс (анхдагч 3000)",
+              "x-source": "scripts/capacity/model.mjs",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "offlineHours": {
+          "type": "number",
+          "description": "Сүлжээгүй ажиллах шаардлагатай дээд хугацаа, цаг",
+          "x-source": "scripts/capacity/model.mjs",
+          "minimum": 0
+        },
+        "freshnessMinutes": {
+          "type": "number",
+          "description": "Тайлан, самбарт зөвшөөрөх хуучралт, минут (0 — шууд)",
+          "x-source": "scripts/capacity/model.mjs",
+          "minimum": 0
+        },
+        "retentionYears": {
+          "type": "number",
+          "description": "Өгөгдөл хадгалах жил",
+          "x-source": "scripts/capacity/model.mjs",
+          "minimum": 0
+        }
+      }
     }
   }
 }

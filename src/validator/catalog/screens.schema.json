@@ -200,6 +200,27 @@
                     "type": "string",
                     "x-ref": "table"
                   }
+                },
+                "numbers": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 500,
+                  "description": "Төхөөрөмж бүрд урьдчилан олгох жинхэнэ дугаарын тоо (PLAN16 A24); numbering.yaml-д `gaps: true` шаардана"
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30,
+                  "description": "Сүлжээгүй үед энэ маягтаар шинэ бичлэг үүсгэх дээд хоног (байгууллагын ерөнхий хязгаараас бага байж болно)"
+                },
+                "conflict": {
+                  "type": "string",
+                  "enum": [
+                    "manual",
+                    "clientWins",
+                    "serverWins"
+                  ],
+                  "description": "Нэг талбарыг хоёр талд зассан үеийн дүрэм; заагаагүй бол байгууллагын тохиргоо"
                 }
               }
             }
@@ -1252,6 +1273,27 @@
                     "type": "string",
                     "x-ref": "table"
                   }
+                },
+                "numbers": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 500,
+                  "description": "Төхөөрөмж бүрд урьдчилан олгох жинхэнэ дугаарын тоо (PLAN16 A24); numbering.yaml-д `gaps: true` шаардана"
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30,
+                  "description": "Сүлжээгүй үед энэ маягтаар шинэ бичлэг үүсгэх дээд хоног (байгууллагын ерөнхий хязгаараас бага байж болно)"
+                },
+                "conflict": {
+                  "type": "string",
+                  "enum": [
+                    "manual",
+                    "clientWins",
+                    "serverWins"
+                  ],
+                  "description": "Нэг талбарыг хоёр талд зассан үеийн дүрэм; заагаагүй бол байгууллагын тохиргоо"
                 }
               }
             }
@@ -1499,7 +1541,7 @@
         },
         "widget": {
           "type": "string",
-          "description": "Харагдах хэлбэр (qr — текст баганын утгыг QR зураг (SVG) болгон харуулна: зөвхөн унших бол зураг л, засах бол input + QR; T3 G-T3-23; polygon — GeoJSON бүсийг газрын зураг дээр зурж засна (longtext), X0 `inside(<цэг>, <бүс>)` — T3 WP-F G-T3-14; gps — «Газрын зураг» дээр дарж/чирж цэг сонгоно — T3 WP-F G-T3-13)",
+          "description": "Харагдах хэлбэр (qr — текст баганын утгыг QR зураг (SVG) болгон харуулна: зөвхөн унших бол зураг л, засах бол input + QR; T3 G-T3-23; polygon — GeoJSON бүсийг газрын зураг дээр зурж засна (longtext), X0 `inside(<цэг>, <бүс>)` — T3 WP-F G-T3-14; gps — «Газрын зураг» дээр дарж/чирж цэг сонгоно — T3 WP-F G-T3-13; scan — «Скан» товч: камер эсвэл гарын сканнер, лавлах баганад кодтой таарах бичлэгийг сонгоно; weight — тоон баганад жингээс уншина; PLAN16 A32)",
           "x-source": "cgi/src/meta/PropertyRegistry.inc:20",
           "enum": [
             "longtext",
@@ -1508,7 +1550,7 @@
             "rating",
             "gps",
             "qr",
-            "polygon"
+            "polygon", "scan", "weight"
           ]
         },
         "span": {
@@ -6126,7 +6168,7 @@
         },
         "widget": {
           "type": "string",
-          "description": "Харагдах хэлбэр (qr — текст баганын утгыг QR зураг (SVG) болгон харуулна: зөвхөн унших бол зураг л, засах бол input + QR; T3 G-T3-23; polygon — GeoJSON бүсийг газрын зураг дээр зурж засна (longtext), X0 `inside(<цэг>, <бүс>)` — T3 WP-F G-T3-14; gps — «Газрын зураг» дээр дарж/чирж цэг сонгоно — T3 WP-F G-T3-13)",
+          "description": "Харагдах хэлбэр (qr — текст баганын утгыг QR зураг (SVG) болгон харуулна: зөвхөн унших бол зураг л, засах бол input + QR; T3 G-T3-23; polygon — GeoJSON бүсийг газрын зураг дээр зурж засна (longtext), X0 `inside(<цэг>, <бүс>)` — T3 WP-F G-T3-14; gps — «Газрын зураг» дээр дарж/чирж цэг сонгоно — T3 WP-F G-T3-13; scan — «Скан» товч: камер эсвэл гарын сканнер, лавлах баганад кодтой таарах бичлэгийг сонгоно; weight — тоон баганад жингээс уншина; PLAN16 A32)",
           "x-source": "cgi/src/meta/PropertyRegistry.inc:20",
           "enum": [
             "longtext",
@@ -6135,7 +6177,7 @@
             "rating",
             "gps",
             "qr",
-            "polygon"
+            "polygon", "scan", "weight"
           ]
         },
         "span": {

@@ -170,6 +170,23 @@
           "minimum": 1,
           "maximum": 5000
         },
+        "freshness": {
+          "description": "Хэдэн минут хуучирсан байж болох (PLAN16 A25): `live` (анхдагч) — үргэлж шинэ; тоо — энэ хугацаанд хадгалсан үр дүн, уншилтын хуулбараас. Дэлгэцэд «хэдэн цагийн байдлаар» гэж гарна",
+          "x-source": "cgi/src/report/ReportRun.cpp:freshnessOf",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "live"
+              ]
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            }
+          ]
+        },
         "limit": {
           "description": "Топ N (T3b WP-O): `sort`-ын дараах эхний N мөр (1..5000) эсвэл param.<тоон параметр> (утгагүй бол хязгааргүй); бүлэглэсэн, union, үлдэгдлийн тайланд",
           "x-source": "cgi/src/solution/SolutionDeploy.cpp:limit",

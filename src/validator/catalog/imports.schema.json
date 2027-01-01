@@ -154,6 +154,27 @@
                 }
               }
             }
+          },
+          "distribute": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Түгээлт (PLAN16 A28): шууд оруулахгүй — батлуулж, цагийг товлож, төхөөрөмжүүдэд урьдчилан хүргээд цагтаа зэрэг идэвхжүүлнэ",
+            "properties": {
+              "lead": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60,
+                "description": "Төхөөрөмжид хэдэн хоногийн өмнө хүргэж эхлэх (анхдагч 7)"
+              },
+              "approvers": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Батлах үүрэг; бэлтгэсэн хүн өөрөө батлахгүй. Бичээгүй бол баталгаагүй товлоно"
+              }
+            }
           }
         }
       }
