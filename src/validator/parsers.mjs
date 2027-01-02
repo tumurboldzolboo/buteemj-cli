@@ -205,6 +205,15 @@ export function parseStates(text) {
       } else warn(ln, 'states_label_part', `«${key}:» — танигдаагүй (хэн, action); сервер алгасна`);
     }
     if (!caption) caption = to;
+    const signs = actions.filter((x) => x.name === 'sign'); // PLAN16 A10 — Package.cpp-тэй ижил
+    for (const x of signs) {
+      const ps = splitTop(x.arg, ',').map(trim), lits = ps.filter((v) => /^(['"]).+\1$/.test(v));
+      if (lits.length !== 1 || ps.some((v) => !lits.includes(v) && !v.startsWith('method:')) || encodeURIComponent(lits[0]).replace(/%../g, 'x').length - 2 > 200) warn(ln, 'states_sign', `«sign(${x.arg})» — sign('<гарын үсгийн утга>'[, method: certificate | <Endpoint>]) хэлбэртэй`);
+    }
+    if (signs.length) {
+      const why = create ? 'бичлэг үүсгэх үед' : signs.length > 1 ? 'нэг шилжилтэд хоёр удаа' : autoAfter || autoWhen ? 'автомат шилжилтэд' : ['процесс', 'process'].includes(asciiLower(who)) ? 'процессын шилжилтэд' : '';
+      if (why) warn(ln, 'states_sign', `«${caption}» — sign() ${why} ажиллахгүй`);
+    }
     if (create && (requireComment || autoAfter || autoWhen)) warn(ln, 'states_create', `үүсгэх шилжилт «${caption}»: ${requireComment ? '«тайлбар заавал»' : autoAfter ? 'after' : 'when'} үүсгэхэд утгагүй — сервер алгасна`);
     m.transitions.push({ from, to, caption, guard, who, processOnly: ['процесс', 'process'].includes(asciiLower(who)), requireComment, actions, create, autoAfter, autoWhen, line: ln });
   });
