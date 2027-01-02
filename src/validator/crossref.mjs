@@ -7,12 +7,8 @@ import { checkCapacity } from '../capacity/model.mjs';
 import { makeSchema, ledgerInfos, generatorError, metricErrors, layoutError } from './compile.mjs';
 import { ledgerErrors, screenErrors, reportErrors, uiErrors, endpointErrors, screenOutline, extensionErrors, extensionAsScreen, listOutline, listExtensionErrors, listExtensionAsScreen, filterName } from './blocks.mjs';
 import { parseRoles } from './parsers.mjs';
-import { x0Parses } from './x0.mjs';
+import { namedParses, x0Parses } from './x0.mjs';
 import { appsErrors } from './apps.mjs';
-
-// T3b WP-R (G-19): нэрээр бичсэн X0 (зайтай кирилл нэр — «Нийт дүн») — нэрийг (литералаас гадна) нэг identifier-ээр орлуулаад задлана
-// (SolutionDeploy.cpp namedParses-тай ижил; нэрийн шийдвэрлэлт серверт apply-д)
-const namedParses = (e) => x0Parses(String(e ?? '').replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^\x00-\x7F](?:[^\x00-\x7F]|[0-9_])*(?:[ -](?=[^\x00-\x7F])(?:[^\x00-\x7F]|[0-9_])*)*/g, (m) => (m[0] === '"' || m[0] === "'" ? m : 'bjName')));
 
 const asList = (v) => (v === null || v === undefined ? [] : Array.isArray(v) ? v : [v]);
 const str = (v) => (typeof v === 'string' ? v.trim() : v === null || v === undefined ? '' : String(v));

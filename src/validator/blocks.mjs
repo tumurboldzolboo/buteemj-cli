@@ -133,7 +133,7 @@ export function ledgerErrors(S, ledgersYaml, own, foreignLedgers) {
         for (const k of Object.keys(m2).sort()) {
           const v = m2[k];
           if (!known.has(k)) { bad('ledger_map', `«${tbl}»: map «${k}» нь dimensions/measures-д алга`); continue; }
-          if (typeof v === 'number') continue;
+          if (typeof v === 'number' || (v === 'id' && !measures.includes(k))) continue; // хэмжээст id — энэ мөр өөрөө (сервертэй ижил; өөр багцын хүснэгтэд ч)
           const b1 = typeof v === 'string' ? valueWalk(v, (x) => (colOk(tbl, x) ? '' : x), '(хоосон)') : JSON.stringify(v);
           if (typeof v !== 'string' || b1) bad('ledger_map', `«${tbl}»: map «${k}» — «${b1}» (багана/FK зам алга)`);
         }
@@ -589,6 +589,7 @@ export function reportErrors(S, reports, ledgers = []) {
     if (y.balance !== undefined || joins.size) continue;
     const bad = (part, why) => out.push({ code: 'report_skip', message: `Тайлан «${name}»: шүүлт «${part}» ${why}` });
     const params = new Set(asList(y.params).map((p) => str(p?.name)));
+    const paramOk = (part, v) => { if (!v.startsWith('param.') || paramKind(y.params, v.slice(6)) !== null) return true; bad(part, `— параметр «${v.slice(6).trim()}» тодорхойлоогүй`); return false; };
     const lhsOk = (l) => { l = l.trim(); const dm = /^date\(\s*(.+?)\s*\)$/.exec(l); const lp = dm ? dm[1].trim() : l; return rowId(lp) || pathOk(S, tbl, lp); };
     const cond = (part0) => {
       const part = stripOuterParens(part0);
@@ -598,9 +599,9 @@ export function reportErrors(S, reports, ledgers = []) {
       if (ands.length > 1) { for (const a of ands) if (!cond(a)) return false; return true; }
       let m;
       // T3b WP-K: under(<багана|FK зам>, param.<Нэр>|'<id>') → {op: under}; модны эсэхийг сервер ажиллах үед (treeOfColumn) шалгана
-      if ((m = /^under\(\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)$/.exec(part))) { if (pathOk(S, tbl, m[1].trim())) return true; bad(part, 'орчуулагдсангүй'); return false; }
+      if ((m = /^under\(\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)$/.exec(part))) { if (pathOk(S, tbl, m[1].trim())) return paramOk(part, m[2]); bad(part, 'орчуулагдсангүй'); return false; }
       // PLAN16 A1: contains(<багана|FK зам>, param.<Нэр>|'<текст>') → {op: like}
-      if ((m = /^contains\(\s*([^,()]+?)\s*,\s*(param\.[^()'"]+?|'[^']*'|"[^"]*")\s*\)$/.exec(part))) { if (lhsOk(m[1])) return true; bad(part, 'орчуулагдсангүй'); return false; }
+      if ((m = /^contains\(\s*([^,()]+?)\s*,\s*(param\.[^()'"]+?|'[^']*'|"[^"]*")\s*\)$/.exec(part))) { if (lhsOk(m[1])) return paramOk(part, m[2]); bad(part, 'орчуулагдсангүй'); return false; }
       if (/^member\(/.test(part)) return true; // серверт (гишүүнчлэлийн хүснэгт)
       if (/^(exists|inside)\s*\(/.test(part)) return true; // P-WP-32 (R-AREAP): мөрийн шүүлтийн X0 — нэрсийг сервер (translateExpr) шалгана
       { // P-WP-25 (R-PCOND): параметр нэг талд, нөгөө тал литерал — report/ReportDsl.cpp parseParamCond-тэй ижил
@@ -613,12 +614,36 @@ export function reportErrors(S, reports, ledgers = []) {
       }
       if ((m = /^(.+?)\s+(not\s+)?in\s*\((.+)\)$/.exec(part))) { if (lhsOk(m[1])) return true; bad(part, 'орчуулагдсангүй'); return false; }
       if ((m = /^(.+?)\s*(==|!=|>=|<=|>|<|=)\s*(.+)$/.exec(part))) {
-        if (!lhsOk(m[1])) { if (m[1].includes('(') && !/^date\(/.test(m[1].trim())) return true; bad(part, 'орчуулагдсангүй'); return false; } // reportCalc — серверт
-        const rhs = m[3].trim();
-        if (rhs.startsWith('param.') || /^user\.(code|orgCode)$/.test(rhs) || dateToken(rhs)) return true;
+        const lhsCalc = !lhsOk(m[1]);
+        if (lhsCalc && (!m[1].includes('(') || /^date\(/.test(m[1].trim()))) { bad(part, 'орчуулагдсангүй'); return false; } // reportCalc — серверт
+        const op = m[2], rhs = m[3].trim(), no = (why) => { bad(part, `— ${why}`); return false; };
+        if (/^user\.(code|orgCode)$/.test(rhs) || dateToken(rhs)) return true;
+        // PLAN16 A36 (G5): баруун тал — өөр багана, илэрхийлэл (`Цэвэр - Буцаалт`, `param.Дээд * 2`) эсвэл утга; ажиллуулахад 400 өгөх нь алдаа
+        const ctx = { S, tbl, params: y.params }, err = {};
+        const lk = lhsCalc ? '' : /^date\(/.test(m[1].trim()) ? 'date' : calcKind(ctx, m[1], {});
+        const pd = /^param\.(.+?)\s*[+-]\s*\d{1,5}$/u.exec(rhs);
+        if (pd && paramKind(ctx.params, pd[1]) === 'date') return true; // огноо ± N хоног
+        if (op !== '=' && !/[()'"]/.test(part) && !/^(param|user)\./.test(rhs) && (rowId(rhs) || pathOk(S, tbl, rhs))) { // хоёр багана (`Тоолуур >= Дараагийн заалт`)
+          const rk = calcKind(ctx, rhs, {});
+          return !lk || !rk || lk === rk || no('хоёр талын баганын төрөл өөр');
+        }
+        if (filterRhsIsCalc(rhs)) {
+          const rk = calcKind(ctx, rhs, err);
+          if (!err.why && (!lk || !rk || lk === rk)) return true;
+          if (lk !== 'text' || rhs.includes('(') || rhs.includes('param.')) return no(err.why ?? 'хоёр талын төрөл өөр');
+          return true; // текст багана, хашилтгүй текст (`Ангилал == А - Б`) — утга
+        }
+        if (rhs.startsWith('param.')) {
+          const pk = paramKind(ctx.params, rhs.slice(6));
+          if (pk === null) return no(`параметр «${rhs.slice(6).trim()}» тодорхойлоогүй`);
+          return !pk || !lk || pk === lk || no('параметрийн төрөл баганынхаас өөр');
+        }
         // T4 (todu-pricing `org == user.org`): өөр user.* токен утга (текст) болж хэзээ ч таарахгүй — SolutionDeploy.cpp-тэй ижил
         if (/^user\./.test(rhs)) { bad(part, 'user.<…> — тайлангийн шүүлтэд зөвхөн user.code, user.orgCode'); return false; }
-        if (rhs.includes('(')) { bad(part, '(функц) алгасав'); return false; }
+        const v = /^(['"]).*\1$/s.test(rhs) ? rhs.slice(1, -1) : rhs;
+        // бүхэл тоон багана төлөв хадгалж болзошгүй (нэр → код серверт) — зөвхөн бутархай тоо, огноог шалгана
+        if ((lk === 'num' && S.colType && /^(decimal|numeric|float|double|money|real)/.test(endType(S, tbl, m[1])) && !/^\s*[+-]?\d+(\.\d*)?\s*$/.test(v)) || (lk === 'date' && !/\d/.test(v)))
+          return no(`«${v}» нь ${lk === 'num' ? 'тоо' : 'огноо'} ч, багана ч биш`);
         return true;
       }
       bad(part, 'орчуулагдсангүй');
@@ -627,6 +652,77 @@ export function reportErrors(S, reports, ledgers = []) {
     for (const part of splitTopKw(str(y.filter), ' and ')) cond(part);
   }
   return out;
+}
+
+// PLAN16 A36 (G5) — SolutionDeploy.cpp typeKind / calcKind / filterRhsIsCalc-тай ижил: num | date | bool | text; '' — мэдэгдэхгүй (шалгахгүй)
+const typeKind = (t) => (!t ? '' : /^(int|bigint|smallint|long|decimal|numeric|float|double|money|real)/.test(t) ? 'num' : /^(date|datetime|timestamp)/.test(t) ? 'date' : /^(bool|bit)/.test(t) ? 'bool' : /^(text|longtext|mediumtext|varchar|string|char)/.test(t) ? 'text' : '');
+const endType = (S, tbl, path) => { const e = pathEnd(S, tbl, str(path)); return e?.col ? S.colType(e.tbl, e.col) : ''; };
+const slugish = (n) => str(n).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '_');
+// параметрийн бүлэг ('' — text/ref), тодорхойлоогүй бол null
+function paramKind(params, name) {
+  const p = asList(params).find((x) => isObj(x) && slugish(x.name) === slugish(name));
+  if (!p) return null;
+  const t = str(p.type).toLowerCase(), k = typeKind(t);
+  return t === 'number' ? 'num' : k === 'text' ? '' : k;
+}
+function filterRhsIsCalc(v) {
+  return /^-[^\s.\d]/.test(v) || /\(|(?<= )[-+*/](?= )/.test(v.replace(/'[^']*'|"[^"]*"/g, "''"));
+}
+// reportCalc-ийн илэрхийллийн бүлэг (баруун талд); алдаа бол err.why. Хүүхдийн нэгтгэлийн `where`, өөр хүснэгтийн нэгтгэл — серверт
+function calcKind(c, e0, err, depth = 0) {
+  const { S, tbl } = c, fail = (why) => { err.why ??= why; return ''; };
+  let e = str(e0);
+  for (let t = stripOuterParens(e); t !== e; t = stripOuterParens(e)) e = t;
+  if (depth > 16 || !e) return fail('хоосон/хэт гүн');
+  const sub = (x) => calcKind(c, x, err, depth + 1);
+  if (dateToken(e)) return 'date';
+  if (e === 'null') return '';
+  if (e === 'true' || e === 'false') return 'bool';
+  if (/^-?\d+(\.\d+)?$/.test(e)) return 'num';
+  if (/^'[^']*'$|^"[^"]*"$/.test(e)) return 'text';
+  for (const kw of [' or ', ' and ']) { const ps = splitTopKw(e, kw); if (ps.length > 1) { ps.forEach(sub); return 'bool'; } }
+  if (e.startsWith('not ')) { sub(e.slice(4)); return 'bool'; }
+  for (const op of ['==', '!=', '<=', '>=', '<>', '<', '>', '=']) { const ps = splitTopKw(e, op); if (ps.length === 2) { ps.forEach(sub); return 'bool'; } }
+  for (const ops of ['+-', '*/']) {
+    let p = 0;
+    for (let i = e.length - 1; i >= 1; i--) {
+      if (e[i] === ')') p++; else if (e[i] === '(') p--;
+      if (p !== 0 || !ops.includes(e[i]) || e[i - 1] !== ' ' || e[i + 1] !== ' ') continue;
+      const a = sub(e.slice(0, i)), b = sub(e.slice(i + 1)), add = ops === '+-';
+      if (err.why) return '';
+      if ([a, b].some((k) => k === 'text' || k === 'bool')) return fail('арифметик зөвхөн тоо, огноонд');
+      if (a === 'date' && b === 'date' && e[i] === '-') return 'num';
+      if (a === 'date' && b !== 'date' && add) return 'date';
+      if (a === 'date' || b === 'date') return fail('огноонд зөвхөн тоо нэмэх/хасах, эсвэл хоёр огнооны зөрүү');
+      return a && b ? 'num' : '';
+    }
+  }
+  if (/^-[^\s-]/.test(e)) { const k = sub(e.slice(1)); return k === 'num' || !k ? k : fail('арифметик зөвхөн тоо, огноонд'); }
+  const fm = /^([A-Za-z_]+)\s*\((.*)\)$/s.exec(e);
+  if (fm) {
+    const fn = fm[1];
+    if (['max', 'min', 'sum', 'count', 'avg'].includes(fn)) {
+      const [arg, where] = splitTopKw(fm[2], ','), d = arg.indexOf('.'), child = d > 0 ? S.table(arg.slice(0, d).trim()) : '';
+      const isChild = child && S.fksTo(child, tbl).length > 0;
+      if (!isChild && !(where && /(^|[^\p{L}\p{N}_.])row\./u.test(where))) return fail(child ? `«${arg.slice(0, d).trim()}» үндсэн хүснэгт рүү FK-гүй` : `хүснэгт «${arg.slice(0, Math.max(d, 0)).trim() || arg}» олдсонгүй`);
+      if (isChild && !where && !S.column(child, arg.slice(d + 1))) return fail(`талбар «${arg.slice(d + 1).trim()}» алга`);
+      return fn === 'min' || fn === 'max' ? '' : 'num';
+    }
+    if (fn === 'share' || fn === 'running') return fail('бүлгийн нэгтгэл/share() шүүлтэд биш (having-аар)');
+    if (!REPORT_FN.has(fn) && !REPORT_TEXT_FN.has(fn)) return fail(`функц «${fn}» дэмжигдэхгүй (${[...REPORT_FN].join(', ')})`);
+    if (fn === 'days' || fn === 'hours') { if (splitTopKw(fm[2], ' - ').length !== 2) return fail(`${fn}(A - B) хэлбэртэй байх ёстой`); splitTopKw(fm[2], ' - ').forEach(sub); return 'num'; }
+    const ks = (fn === 'period' ? splitTopKw(fm[2], ',').slice(0, 1) : splitTopKw(fm[2], ',')).map(sub);
+    if (['year', 'quarter', 'month', 'distance'].includes(fn)) return 'num';
+    if (['day', 'week', 'period'].includes(fn)) return 'date';
+    if (fn === 'inside') return 'bool';
+    if (REPORT_TEXT_FN.has(fn)) return 'text';
+    return fn === 'coalesce' && ks.every((k) => k === ks[0]) ? ks[0] : '';
+  }
+  if (/^calc\s/.test(e)) return fail('тооцоог (calc) шүүлтэд ашиглахгүй, баганад л');
+  if (e.startsWith('param.')) { const k = paramKind(c.params, e.slice(6)); return k === null ? fail(`параметр «${e.slice(6).trim()}» тодорхойлоогүй`) : k; }
+  if (e === 'id' || (e.endsWith('.id') && pathOk(S, tbl, e.slice(0, -3)))) return '';
+  if (!pathOk(S, tbl, e)) return fail(`багана «${e}» олдсонгүй`);
+  return typeKind(endType(S, tbl, e));
 }
 
 // P-WP-25 (R-PCOND): `param.<Нэр> <op> <литерал>` | `<литерал> <op> param.<Нэр>` | `param.<Нэр> [not] in (<литерал>, …)` → параметрийн нэр; бусад — null
